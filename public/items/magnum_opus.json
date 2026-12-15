@@ -1,0 +1,12 @@
+{
+  "id": "magnum_opus",
+  "name": "Magnum Opus",
+  "rarity": "legendary",
+  "dropChance": 0.0008,
+  "damageMultiplier": 1.25,
+  "damageAdd": 80,
+  "autoDamagePerSec": 80,
+  "critChanceAdd": 0.1,
+  "critMultiplier": 1.5,
+  "autoDamageMultiplier": 1.25
+}

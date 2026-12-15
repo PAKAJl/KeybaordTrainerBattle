@@ -1,0 +1,12 @@
+{
+  "id": "royal_sword",
+  "name": "Королевский меч",
+  "rarity": "unique",
+  "dropChance": 0.0025,
+  "damageMultiplier": 1.15,
+  "damageAdd": 40,
+  "autoDamagePerSec": 0,
+  "critChanceAdd": 0.04,
+  "critMultiplier": 1.2,
+  "autoDamageMultiplier": 0
+}

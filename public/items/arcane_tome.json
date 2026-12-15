@@ -1,0 +1,12 @@
+{
+  "id": "arcane_tome",
+  "name": "Том арканы",
+  "rarity": "unique",
+  "dropChance": 0.002,
+  "damageMultiplier": 1.10,
+  "damageAdd": 15,
+  "autoDamagePerSec": 25,
+  "critChanceAdd": 0.02,
+  "critMultiplier": 1.15,
+  "autoDamageMultiplier": 0
+}

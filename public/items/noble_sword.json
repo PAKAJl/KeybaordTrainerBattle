@@ -1,0 +1,12 @@
+{
+  "id": "noble_sword",
+  "name": "Благородный меч",
+  "rarity": "unique",
+  "dropChance": 0.003,
+  "damageMultiplier": 1.1,
+  "damageAdd": 30,
+  "autoDamagePerSec": 0,
+  "critChanceAdd": 0.03,
+  "critMultiplier": 1.15,
+  "autoDamageMultiplier": 0
+}

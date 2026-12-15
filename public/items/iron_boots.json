@@ -1,0 +1,12 @@
+{
+  "id": "iron_boots",
+  "name": "Железные сапоги",
+  "rarity": "uncommon",
+  "dropChance": 0.014,
+  "damageMultiplier": 1.03,
+  "damageAdd": 3,
+  "autoDamagePerSec": 0,
+  "critChanceAdd": 0,
+  "critMultiplier": 0,
+  "autoDamageMultiplier": 0
+}

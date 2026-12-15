@@ -1,0 +1,12 @@
+{
+  "id": "steel_sword",
+  "name": "Стальной меч",
+  "rarity": "rare",
+  "dropChance": 0.008,
+  "damageMultiplier": 0,
+  "damageAdd": 18,
+  "autoDamagePerSec": 0,
+  "critChanceAdd": 0.01,
+  "critMultiplier": 1.05,
+  "autoDamageMultiplier": 0
+}

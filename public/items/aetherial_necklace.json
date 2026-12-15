@@ -1,0 +1,12 @@
+{
+  "id": "aetherial_necklace",
+  "name": "Неземное ожерелье",
+  "rarity": "unique",
+  "dropChance": 0.003,
+  "damageMultiplier": 1.20,
+  "damageAdd": 0,
+  "autoDamagePerSec": 0,
+  "critChanceAdd": 0.10,
+  "critMultiplier": 1.50,
+  "autoDamageMultiplier": 0
+}

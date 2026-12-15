@@ -1,0 +1,12 @@
+{
+  "id": "war_axe",
+  "name": "Боевой топор",
+  "rarity": "rare",
+  "dropChance": 0.007,
+  "damageMultiplier": 0,
+  "damageAdd": 28,
+  "autoDamagePerSec": 0,
+  "critChanceAdd": 0,
+  "critMultiplier": 1.1,
+  "autoDamageMultiplier": 0
+}

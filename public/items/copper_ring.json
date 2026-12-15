@@ -1,0 +1,12 @@
+{
+  "id": "copper_ring",
+  "name": "Медное кольцо",
+  "rarity": "unique",
+  "dropChance": 0.03,
+  "damageMultiplier": 1.02,
+  "damageAdd": 0,
+  "autoDamagePerSec": 0,
+  "critChanceAdd": 0,
+  "critMultiplier": 0,
+  "autoDamageMultiplier": 0
+}

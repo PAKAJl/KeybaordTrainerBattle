@@ -1,0 +1,12 @@
+{
+  "id": "golden_ring",
+  "name": "Золотое кольцо",
+  "rarity": "rare",
+  "dropChance": 0.007,
+  "damageMultiplier": 1.1,
+  "damageAdd": 4,
+  "autoDamagePerSec": 0,
+  "critChanceAdd": 0.02,
+  "critMultiplier": 0,
+  "autoDamageMultiplier": 0
+}

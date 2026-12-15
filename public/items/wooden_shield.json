@@ -1,0 +1,12 @@
+{
+  "id": "wooden_shield",
+  "name": "Деревянный щит",
+  "rarity": "common",
+  "dropChance": 0.028,
+  "damageMultiplier": 1.03,
+  "damageAdd": 1,
+  "autoDamagePerSec": 0,
+  "critChanceAdd": 0,
+  "critMultiplier": 0,
+  "autoDamageMultiplier": 0
+}

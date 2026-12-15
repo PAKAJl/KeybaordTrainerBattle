@@ -1,0 +1,12 @@
+{
+  "id": "leather_boots",
+  "name": "Кожаные сапоги",
+  "rarity": "common",
+  "dropChance": 0.03,
+  "damageMultiplier": 0,
+  "damageAdd": 0,
+  "autoDamagePerSec": 2,
+  "critChanceAdd": 0.01,
+  "critMultiplier": 0,
+  "autoDamageMultiplier": 0
+}

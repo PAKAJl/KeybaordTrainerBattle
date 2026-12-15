@@ -1,0 +1,12 @@
+{
+  "id": "arcane_star",
+  "name": "Мистическая звезда",
+  "rarity": "legendary",
+  "dropChance": 0.00075,
+  "damageMultiplier": 0,
+  "damageAdd": 250,
+  "autoDamagePerSec": 250,
+  "critChanceAdd": 0,
+  "critMultiplier": 0,
+  "autoDamageMultiplier": 0
+}

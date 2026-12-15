@@ -1,0 +1,12 @@
+{
+  "id": "leather_hood",
+  "name": "Кожаный капюшон",
+  "rarity": "common",
+  "dropChance": 0.03,
+  "damageMultiplier": 0,
+  "damageAdd": 1,
+  "autoDamagePerSec": 0,
+  "critChanceAdd": 0.02,
+  "critMultiplier": 0,
+  "autoDamageMultiplier": 0
+}

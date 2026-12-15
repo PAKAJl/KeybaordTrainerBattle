@@ -1,0 +1,12 @@
+{
+  "id": "wizards_hat",
+  "name": "Шляпа волшебника",
+  "rarity": "rare",
+  "dropChance": 0.007,
+  "damageMultiplier": 0,
+  "damageAdd": 0,
+  "autoDamagePerSec": 20,
+  "critChanceAdd": 0.03,
+  "critMultiplier": 0,
+  "autoDamageMultiplier": 1.1
+}

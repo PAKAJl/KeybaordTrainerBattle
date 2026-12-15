@@ -1,0 +1,12 @@
+{
+  "id": "arcane_ring",
+  "name": "Мистическое кольцо",
+  "rarity": "unique",
+  "dropChance": 0.003,
+  "damageMultiplier": 1.10,
+  "damageAdd": 0,
+  "autoDamagePerSec": 35,
+  "critChanceAdd": 0,
+  "critMultiplier": 1.10,
+  "autoDamageMultiplier": 1.15
+}

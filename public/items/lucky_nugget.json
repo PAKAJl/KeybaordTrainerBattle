@@ -1,0 +1,12 @@
+{
+  "id": "lucky_nugget",
+  "name": "Счастливый самородок",
+  "rarity": "uncommon",
+  "dropChance": 0.014,
+  "damageMultiplier": 0,
+  "damageAdd": 0,
+  "autoDamagePerSec": 0,
+  "critChanceAdd": 0.04,
+  "critMultiplier": 1.08,
+  "autoDamageMultiplier": 0
+}

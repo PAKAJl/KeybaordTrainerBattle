@@ -1,0 +1,12 @@
+{
+  "id": "strength_potion",
+  "name": "Зелье силы",
+  "rarity": "uncommon",
+  "dropChance": 0.013,
+  "damageMultiplier": 0,
+  "damageAdd": 8,
+  "autoDamagePerSec": 0,
+  "critChanceAdd": 0,
+  "critMultiplier": 0,
+  "autoDamageMultiplier": 0
+}

@@ -1,0 +1,12 @@
+{
+  "id": "all_see_eye",
+  "name": "Всевидящее око",
+  "rarity": "legendary",
+  "dropChance": 0.001,
+  "damageMultiplier": 1.20,
+  "damageAdd": 0,
+  "autoDamagePerSec": 100,
+  "critChanceAdd": 0.25,
+  "critMultiplier": 2.00,
+  "autoDamageMultiplier": 0.1
+}

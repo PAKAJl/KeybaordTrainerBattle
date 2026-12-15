@@ -1,0 +1,12 @@
+{
+  "id": "reinforced_bow",
+  "name": "Усиленный лук",
+  "rarity": "rare",
+  "dropChance": 0.008,
+  "damageMultiplier": 0,
+  "damageAdd": 12,
+  "autoDamagePerSec": 0,
+  "critChanceAdd": 0.04,
+  "critMultiplier": 1.15,
+  "autoDamageMultiplier": 0
+}

@@ -1,0 +1,12 @@
+{
+  "id": "bomb",
+  "name": "Бомба",
+  "rarity": "rare",
+  "dropChance": 0.007,
+  "damageMultiplier": 0,
+  "damageAdd": 0,
+  "autoDamagePerSec": 100,
+  "critChanceAdd": 0,
+  "critMultiplier": 0,
+  "autoDamageMultiplier": 0
+}

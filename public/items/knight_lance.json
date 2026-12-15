@@ -1,0 +1,12 @@
+{
+  "id": "knight_lance",
+  "name": "Рыцарское копьё",
+  "rarity": "rare",
+  "dropChance": 0.007,
+  "damageMultiplier": 1.06,
+  "damageAdd": 14,
+  "autoDamagePerSec": 0,
+  "critChanceAdd": 0.02,
+  "critMultiplier": 0,
+  "autoDamageMultiplier": 0
+}

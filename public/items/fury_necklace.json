@@ -1,0 +1,12 @@
+{
+  "id": "fury_necklace",
+  "name": "Ожерелье ярости",
+  "rarity": "unique",
+  "dropChance": 0.003,
+  "damageMultiplier": 1.12,
+  "damageAdd": 20,
+  "autoDamagePerSec": 0,
+  "critChanceAdd": 0.03,
+  "critMultiplier": 1.2,
+  "autoDamageMultiplier": 0
+}

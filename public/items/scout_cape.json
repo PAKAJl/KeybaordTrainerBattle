@@ -1,0 +1,12 @@
+{
+  "id": "scout_cape",
+  "name": "Плащ разведчика",
+  "rarity": "uncommon",
+  "dropChance": 0.015,
+  "damageMultiplier": 0,
+  "damageAdd": 2,
+  "autoDamagePerSec": 0,
+  "critChanceAdd": 0.03,
+  "critMultiplier": 1.05,
+  "autoDamageMultiplier": 0
+}

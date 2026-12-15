@@ -1,0 +1,12 @@
+{
+  "id": "runic_sword",
+  "name": "Рунический меч",
+  "rarity": "unique",
+  "dropChance": 0.0025,
+  "damageMultiplier": 1.12,
+  "damageAdd": 25,
+  "autoDamagePerSec": 20,
+  "critChanceAdd": 0.05,
+  "critMultiplier": 1.15,
+  "autoDamageMultiplier": 0
+}

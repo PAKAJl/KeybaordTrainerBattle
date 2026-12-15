@@ -1,0 +1,12 @@
+{
+  "id": "wooden_club",
+  "name": "Дубинка",
+  "rarity": "common",
+  "dropChance": 0.03,
+  "damageMultiplier": 0,
+  "damageAdd": 3,
+  "autoDamagePerSec": 0,
+  "critChanceAdd": 0,
+  "critMultiplier": 0,
+  "autoDamageMultiplier": 0
+}

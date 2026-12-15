@@ -1,0 +1,12 @@
+{
+  "id": "ring_of_luck",
+  "name": "Кольцо удачи",
+  "rarity": "rare",
+  "dropChance": 0.008,
+  "damageMultiplier": 0,
+  "damageAdd": 0,
+  "autoDamagePerSec": 0,
+  "critChanceAdd": 0.08,
+  "critMultiplier": 1.2,
+  "autoDamageMultiplier": 0
+}

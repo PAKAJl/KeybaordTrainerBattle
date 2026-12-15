@@ -1,0 +1,12 @@
+{
+  "id": "purple_pearl",
+  "name": "Пурпурная жемчужина",
+  "rarity": "unique",
+  "dropChance": 0.003,
+  "damageMultiplier": 0,
+  "damageAdd": 0,
+  "autoDamagePerSec": 45,
+  "critChanceAdd": 0.06,
+  "critMultiplier": 1.1,
+  "autoDamageMultiplier": 1.15
+}

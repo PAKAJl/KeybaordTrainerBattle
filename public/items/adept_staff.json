@@ -1,0 +1,12 @@
+{
+  "id": "adept_staff",
+  "name": "Посох Адепта",
+  "rarity": "rare",
+  "dropChance": 0.007,
+  "damageMultiplier": 0,
+  "damageAdd": 10,
+  "autoDamagePerSec": 50,
+  "critChanceAdd": 0.02,
+  "critMultiplier": 0,
+  "autoDamageMultiplier": 0
+}

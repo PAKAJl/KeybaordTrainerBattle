@@ -1,0 +1,12 @@
+{
+  "id": "sweet_candy",
+  "name": "Сладкая конфета",
+  "rarity": "common",
+  "dropChance": 0.035,
+  "damageMultiplier": 0,
+  "damageAdd": 1,
+  "autoDamagePerSec": 1,
+  "critChanceAdd": 0,
+  "critMultiplier": 0,
+  "autoDamageMultiplier": 0
+}

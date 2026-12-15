@@ -1,0 +1,12 @@
+{
+  "id": "arcane_pearl_ring",
+  "name": "Мистическое кольцо с жемчугом",
+  "rarity": "legendary",
+  "dropChance": 0.0012,
+  "damageMultiplier": 1.15,
+  "damageAdd": 0,
+  "autoDamagePerSec": 50,
+  "critChanceAdd": 0,
+  "critMultiplier": 1.15,
+  "autoDamageMultiplier": 1.25
+}

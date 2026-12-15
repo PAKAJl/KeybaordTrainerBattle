@@ -1,0 +1,12 @@
+{
+  "id": "ring_of_magic",
+  "name": "Кольцо магии",
+  "rarity": "rare",
+  "dropChance": 0.008,
+  "damageMultiplier": 0,
+  "damageAdd": 0,
+  "autoDamagePerSec": 25,
+  "critChanceAdd": 0,
+  "critMultiplier": 0,
+  "autoDamageMultiplier": 1.15
+}

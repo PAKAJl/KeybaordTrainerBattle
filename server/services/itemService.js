@@ -1,0 +1,59 @@
+const fs = require('fs');
+const path = require('path');
+
+const ITEMS_DIR = path.join(__dirname, '..', '..', 'public', 'items');
+const IMAGE_EXTS = ['.png', '.jpg', '.jpeg', '.webp', '.svg', '.gif'];
+const RARITIES = new Set(['common', 'uncommon', 'rare', 'unique', 'legendary']);
+
+function clamp(n, min, max) { return Math.min(max, Math.max(min, n)); }
+function num(v, def = 0) { const n = Number(v); return Number.isFinite(n) ? n : def; }
+
+function findImage(base) {
+  for (const ext of IMAGE_EXTS) {
+    const file = `${base}${ext}`;
+    if (fs.existsSync(path.join(ITEMS_DIR, file))) return file;
+  }
+  return null;
+}
+
+function loadItemDefinitions() {
+  try {
+    if (!fs.existsSync(ITEMS_DIR)) return [];
+    const files = fs.readdirSync(ITEMS_DIR).filter((f) => f.toLowerCase().endsWith('.json')).sort();
+    const items = [];
+    for (const file of files) {
+      try {
+        const raw = JSON.parse(fs.readFileSync(path.join(ITEMS_DIR, file), 'utf8'));
+        const base = path.basename(file, '.json');
+        const imageFile = findImage(base);
+        if (!imageFile) continue; // need paired image
+        const rarity = RARITIES.has(raw.rarity) ? raw.rarity : 'common';
+        items.push({
+          id: String(raw.id || base),
+          name: String(raw.name || base),
+          rarity,
+          dropChance: clamp(num(raw.dropChance, 0), 0, 1),
+          damageMultiplier: Math.max(0, num(raw.damageMultiplier, 0)),
+          damageAdd: Math.max(0, num(raw.damageAdd, 0)),
+          autoDamagePerSec: Math.max(0, num(raw.autoDamagePerSec, 0)),
+          critChanceAdd: Math.max(0, num(raw.critChanceAdd, 0)),
+          critMultiplier: Math.max(0, num(raw.critMultiplier, 0)),
+          autoDamageMultiplier: Math.max(0, num(raw.autoDamageMultiplier, 0)),
+          image: `/public/items/${encodeURIComponent(imageFile)}`
+        });
+      } catch (err) {
+        console.error(`[items] failed to load ${file}:`, err.message);
+      }
+    }
+    return items;
+  } catch (err) {
+    console.error('[items] failed to read items dir:', err.message);
+    return [];
+  }
+}
+
+function rarityRank(rarity) {
+  return { common: 1, uncommon: 2, rare: 3, unique: 4, legendary: 5 }[rarity] || 1;
+}
+
+module.exports = { loadItemDefinitions, rarityRank, ITEMS_DIR };

@@ -1,0 +1,12 @@
+{
+  "id": "cobalt_shield",
+  "name": "Кобальтовый щит",
+  "rarity": "unique",
+  "dropChance": 0.002,
+  "damageMultiplier": 1.35,
+  "damageAdd": 25,
+  "autoDamagePerSec": 0,
+  "critChanceAdd": 0,
+  "critMultiplier": 1.15,
+  "autoDamageMultiplier": 0
+}

@@ -1,0 +1,12 @@
+{
+  "id": "iron_helmet",
+  "name": "Железный шлем",
+  "rarity": "uncommon",
+  "dropChance": 0.014,
+  "damageMultiplier": 1.04,
+  "damageAdd": 2,
+  "autoDamagePerSec": 0,
+  "critChanceAdd": 0,
+  "critMultiplier": 0,
+  "autoDamageMultiplier": 0
+}

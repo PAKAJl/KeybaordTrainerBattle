@@ -1,0 +1,12 @@
+{
+  "id": "silver_ring",
+  "name": "Серебряное кольцо",
+  "rarity": "uncommon",
+  "dropChance": 0.016,
+  "damageMultiplier": 1.04,
+  "damageAdd": 0,
+  "autoDamagePerSec": 0,
+  "critChanceAdd": 0.01,
+  "critMultiplier": 0,
+  "autoDamageMultiplier": 0
+}

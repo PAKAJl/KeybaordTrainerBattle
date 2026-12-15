@@ -1,0 +1,12 @@
+{
+  "id": "ring_of_strength",
+  "name": "Кольцо силы",
+  "rarity": "rare",
+  "dropChance": 0.008,
+  "damageMultiplier": 1.08,
+  "damageAdd": 8,
+  "autoDamagePerSec": 0,
+  "critChanceAdd": 0,
+  "critMultiplier": 0,
+  "autoDamageMultiplier": 0
+}

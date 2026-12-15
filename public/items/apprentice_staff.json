@@ -1,0 +1,12 @@
+{
+  "id": "apprentice_staff",
+  "name": "Посох ученика",
+  "rarity": "uncommon",
+  "dropChance": 0.013,
+  "damageMultiplier": 0,
+  "damageAdd": 6,
+  "autoDamagePerSec": 5,
+  "critChanceAdd": 0,
+  "critMultiplier": 0,
+  "autoDamageMultiplier": 0
+}

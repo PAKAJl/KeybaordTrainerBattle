@@ -1,0 +1,12 @@
+{
+  "id": "axe_of_rage",
+  "name": "Топор ярости",
+  "rarity": "unique",
+  "dropChance": 0.0019,
+  "damageMultiplier": 1.05,
+  "damageAdd": 75,
+  "autoDamagePerSec": 0,
+  "critChanceAdd": 0,
+  "critMultiplier": 1.25,
+  "autoDamageMultiplier": 0
+}

@@ -1,0 +1,12 @@
+{
+  "id": "potion_of_greatness",
+  "name": "Зелье величия",
+  "rarity": "unique",
+  "dropChance": 0.0025,
+  "damageMultiplier": 1.2,
+  "damageAdd": 15,
+  "autoDamagePerSec": 10,
+  "critChanceAdd": 0.02,
+  "critMultiplier": 0,
+  "autoDamageMultiplier": 1.1
+}

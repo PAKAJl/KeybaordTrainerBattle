@@ -1,0 +1,12 @@
+{
+  "id": "necklace_of_illusions",
+  "name": "Ожерелье иллюзий",
+  "rarity": "unique",
+  "dropChance": 0.003,
+  "damageMultiplier": 0,
+  "damageAdd": 0,
+  "autoDamagePerSec": 30,
+  "critChanceAdd": 0.08,
+  "critMultiplier": 1.25,
+  "autoDamageMultiplier": 1.15
+}

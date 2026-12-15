@@ -1,0 +1,12 @@
+{
+  "id": "staff_of_destruction",
+  "name": "Посох разрушения",
+  "rarity": "unique",
+  "dropChance": 0.0025,
+  "damageMultiplier": 1.12,
+  "damageAdd": 35,
+  "autoDamagePerSec": 90,
+  "critChanceAdd": 0.04,
+  "critMultiplier": 1.2,
+  "autoDamageMultiplier": 1.15
+}

@@ -1,0 +1,12 @@
+{
+  "id": "last_faith",
+  "name": "Последняя вера",
+  "rarity": "legendary",
+  "dropChance": 0.001,
+  "damageMultiplier": 1.3,
+  "damageAdd": 0,
+  "autoDamagePerSec": 0,
+  "critChanceAdd": 0.15,
+  "critMultiplier": 2.0,
+  "autoDamageMultiplier": 0
+}

@@ -1,0 +1,12 @@
+{
+  "id": "woodcutter_axe",
+  "name": "Топор дровосека",
+  "rarity": "common",
+  "dropChance": 0.026,
+  "damageMultiplier": 0,
+  "damageAdd": 4,
+  "autoDamagePerSec": 0,
+  "critChanceAdd": 0,
+  "critMultiplier": 0,
+  "autoDamageMultiplier": 0
+}

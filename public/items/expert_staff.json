@@ -1,0 +1,12 @@
+{
+  "id": "expert_staff",
+  "name": "Посох эксперта",
+  "rarity": "unique",
+  "dropChance": 0.003,
+  "damageMultiplier": 0,
+  "damageAdd": 18,
+  "autoDamagePerSec": 70,
+  "critChanceAdd": 0.03,
+  "critMultiplier": 0,
+  "autoDamageMultiplier": 1.05
+}

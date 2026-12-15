@@ -1,0 +1,12 @@
+{
+  "id": "cape_of_mage",
+  "name": "Накидка мага",
+  "rarity": "rare",
+  "dropChance": 0.007,
+  "damageMultiplier": 0,
+  "damageAdd": 0,
+  "autoDamagePerSec": 15,
+  "critChanceAdd": 0,
+  "critMultiplier": 0,
+  "autoDamageMultiplier": 1.20
+}
