@@ -1,0 +1,15 @@
+{
+  "id": "merchant_purse",
+  "name": "Кошель удачи",
+  "rarity": "rare",
+  "dropChance": 0.007,
+  "damageMultiplier": 0,
+  "damageAdd": 5,
+  "autoDamagePerSec": 0,
+  "critChanceAdd": 0.02,
+  "critMultiplier": 0,
+  "autoDamageMultiplier": 0,
+  "streakMultiplier": 0,
+  "regenReduction": 0,
+  "dropChanceMultiplier": 1.18
+}

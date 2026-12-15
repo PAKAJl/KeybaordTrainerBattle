@@ -1,12 +1,20 @@
+// Loads loot item definitions from public/items/*.json (paired with an image file).
 const fs = require('fs');
 const path = require('path');
+const { logger } = require('../lib/logger');
 
 const ITEMS_DIR = path.join(__dirname, '..', '..', 'public', 'items');
 const IMAGE_EXTS = ['.png', '.jpg', '.jpeg', '.webp', '.svg', '.gif'];
 const RARITIES = new Set(['common', 'uncommon', 'rare', 'unique', 'legendary']);
 
-function clamp(n, min, max) { return Math.min(max, Math.max(min, n)); }
-function num(v, def = 0) { const n = Number(v); return Number.isFinite(n) ? n : def; }
+function clamp(n, min, max) {
+  return Math.min(max, Math.max(min, n));
+}
+
+function num(v, def = 0) {
+  const n = Number(v);
+  return Number.isFinite(n) ? n : def;
+}
 
 function findImage(base) {
   for (const ext of IMAGE_EXTS) {
@@ -19,7 +27,10 @@ function findImage(base) {
 function loadItemDefinitions() {
   try {
     if (!fs.existsSync(ITEMS_DIR)) return [];
-    const files = fs.readdirSync(ITEMS_DIR).filter((f) => f.toLowerCase().endsWith('.json')).sort();
+    const files = fs
+      .readdirSync(ITEMS_DIR)
+      .filter((f) => f.toLowerCase().endsWith('.json'))
+      .sort();
     const items = [];
     for (const file of files) {
       try {
@@ -39,15 +50,23 @@ function loadItemDefinitions() {
           critChanceAdd: Math.max(0, num(raw.critChanceAdd, 0)),
           critMultiplier: Math.max(0, num(raw.critMultiplier, 0)),
           autoDamageMultiplier: Math.max(0, num(raw.autoDamageMultiplier, 0)),
+          // Extended (balanced) effects; defaults/zeroes keep legacy items unchanged.
+          streakMultiplier:
+            num(raw.streakMultiplier, 0) > 0 ? clamp(num(raw.streakMultiplier, 1), 1, 1.5) : 1,
+          regenReduction: clamp(num(raw.regenReduction, 0), 0, 0.3),
+          dropChanceMultiplier:
+            num(raw.dropChanceMultiplier, 0) > 0
+              ? clamp(num(raw.dropChanceMultiplier, 1), 0.5, 1.5)
+              : 1,
           image: `/public/items/${encodeURIComponent(imageFile)}`
         });
       } catch (err) {
-        console.error(`[items] failed to load ${file}:`, err.message);
+        logger.warn('failed to load item definition', { file, err });
       }
     }
     return items;
   } catch (err) {
-    console.error('[items] failed to read items dir:', err.message);
+    logger.warn('failed to read items directory', { err });
     return [];
   }
 }

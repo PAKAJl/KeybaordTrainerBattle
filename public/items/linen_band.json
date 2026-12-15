@@ -1,0 +1,15 @@
+{
+  "id": "linen_band",
+  "name": "Льняная повязка",
+  "rarity": "common",
+  "dropChance": 0.028,
+  "damageMultiplier": 0,
+  "damageAdd": 2,
+  "autoDamagePerSec": 0,
+  "critChanceAdd": 0,
+  "critMultiplier": 0,
+  "autoDamageMultiplier": 0,
+  "streakMultiplier": 1.02,
+  "regenReduction": 0,
+  "dropChanceMultiplier": 0
+}

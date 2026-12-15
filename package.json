@@ -1,12 +1,20 @@
 {
-  "name": "keyboard-trainer-battle",
-  "version": "1.0.0",
-  "description": "Local network keyboard boss-battle trainer with admin and user interfaces",
+  "name": "keyboard-trainer",
+  "version": "1.1.0",
+  "description": "Local network keyboard training system with admin and user interfaces",
   "main": "server/app.js",
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "start": "node server/app.js",
     "dev": "nodemon server/app.js",
     "seed": "node database/seed.js",
+    "test": "node --test",
+    "test:watch": "node --test --watch",
+    "lint": "eslint .",
+    "version:show": "node scripts/version.mjs",
+    "version:check": "node scripts/check-version.mjs",
     "docker:up": "sh scripts/docker-up.sh",
     "docker:down": "docker compose down"
   },
@@ -16,9 +24,14 @@
     "jsonwebtoken": "^9.0.2",
     "mongoose": "^8.9.0",
     "nanoid": "^3.3.8",
-    "socket.io": "^4.8.1"
+    "socket.io": "^4.8.1",
+    "zod": "^3.25.76"
   },
   "devDependencies": {
-    "nodemon": "^3.1.9"
+    "@eslint/js": "^9.39.5",
+    "eslint": "^9.39.5",
+    "globals": "^17.15.0",
+    "nodemon": "^3.1.9",
+    "socket.io-client": "^4.8.4"
   }
 }

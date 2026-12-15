@@ -1,0 +1,15 @@
+{
+  "id": "obsidian_edge",
+  "name": "Обсидиановый клинок",
+  "rarity": "rare",
+  "dropChance": 0.0075,
+  "damageMultiplier": 1.1,
+  "damageAdd": 10,
+  "autoDamagePerSec": 0,
+  "critChanceAdd": 0,
+  "critMultiplier": 1.1,
+  "autoDamageMultiplier": 0,
+  "streakMultiplier": 0,
+  "regenReduction": 0,
+  "dropChanceMultiplier": 0
+}

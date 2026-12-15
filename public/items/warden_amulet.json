@@ -1,0 +1,15 @@
+{
+  "id": "warden_amulet",
+  "name": "Амулет стража",
+  "rarity": "uncommon",
+  "dropChance": 0.014,
+  "damageMultiplier": 0,
+  "damageAdd": 2,
+  "autoDamagePerSec": 0,
+  "critChanceAdd": 0.01,
+  "critMultiplier": 0,
+  "autoDamageMultiplier": 0,
+  "streakMultiplier": 0,
+  "regenReduction": 0.04,
+  "dropChanceMultiplier": 0
+}

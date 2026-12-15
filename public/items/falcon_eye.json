@@ -1,0 +1,15 @@
+{
+  "id": "falcon_eye",
+  "name": "Глаз сокола",
+  "rarity": "rare",
+  "dropChance": 0.008,
+  "damageMultiplier": 0,
+  "damageAdd": 8,
+  "autoDamagePerSec": 0,
+  "critChanceAdd": 0.02,
+  "critMultiplier": 0,
+  "autoDamageMultiplier": 0,
+  "streakMultiplier": 1.12,
+  "regenReduction": 0,
+  "dropChanceMultiplier": 0
+}

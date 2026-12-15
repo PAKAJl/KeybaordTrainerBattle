@@ -7,6 +7,8 @@ RUN npm ci --omit=dev
 # ---- runtime ----
 FROM node:20-alpine AS runtime
 ENV NODE_ENV=production
+ARG APP_COMMIT=""
+ENV APP_COMMIT=${APP_COMMIT}
 WORKDIR /app
 
 COPY --from=deps /app/node_modules ./node_modules

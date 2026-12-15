@@ -1,0 +1,15 @@
+{
+  "id": "celestial_lyre",
+  "name": "Небесная лира",
+  "rarity": "legendary",
+  "dropChance": 0.001,
+  "damageMultiplier": 1.2,
+  "damageAdd": 30,
+  "autoDamagePerSec": 60,
+  "critChanceAdd": 0,
+  "critMultiplier": 0,
+  "autoDamageMultiplier": 0,
+  "streakMultiplier": 1.3,
+  "regenReduction": 0,
+  "dropChanceMultiplier": 0
+}

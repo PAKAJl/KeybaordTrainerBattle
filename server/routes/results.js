@@ -1,30 +1,69 @@
 const express = require('express');
-const progressService = require('../services/progressService');
+const { progressService } = require('../services/progressService');
+const { verifyUser } = require('../middleware/auth');
+const { asyncHandler } = require('../middleware/errors');
+const {
+  validateBody,
+  validateQuery,
+  resultSchema,
+  historyQuerySchema
+} = require('../validation/http');
 
 const router = express.Router();
 
-// Placeholder for the future per-student progress feature.
-// Enabled later by implementing services/progressService.js.
-router.get('/', async (req, res) => {
-  const history = await progressService.getHistory(req.query.userId);
-  res.json({ supported: false, history });
-});
+// All results endpoints require a valid student token; the student identity
+// always comes from the token, never from the request body or query.
+router.use(verifyUser);
 
-// POST /api/results — attempt finished; stored only when the future
-// progress feature is enabled in progressService.
-router.post('/', async (req, res) => {
-  const { userId, textId, cpm, accuracy, typedChars, errors, duration } = req.body || {};
-  if (!userId) return res.status(400).json({ error: 'userId is required' });
-  await progressService.recordAttempt({
-    userId,
-    textId,
-    cpm: Number(cpm) || 0,
-    accuracy: Number(accuracy) || 0,
-    typedChars: Number(typedChars) || 0,
-    errors: Number(errors) || 0,
-    duration: Number(duration) || 0
-  });
-  res.json({ ok: true, stored: false });
-});
+// GET /api/results?limit=&before= — own attempt history, newest first
+router.get(
+  '/',
+  validateQuery(historyQuerySchema),
+  asyncHandler(async (req, res) => {
+    const { limit, before } = req.validatedQuery;
+    const { items, hasMore } = await progressService.getHistory(req.user.userId, { limit, before });
+    res.json({ supported: true, history: items, hasMore });
+  })
+);
+
+// GET /api/results/summary — aggregate stats, achievements, quests and buffs
+router.get(
+  '/summary',
+  asyncHandler(async (req, res) => {
+    res.json(await progressService.getSummary(req.user.userId));
+  })
+);
+
+// GET /api/results/account — full account page payload:
+// lifetime stats, recent sessions, achievements, quests and permanent buffs
+router.get(
+  '/account',
+  asyncHandler(async (req, res) => {
+    const account = await progressService.getAccount(req.user.userId, { recentLimit: 10 });
+    res.json({ alias: req.user.alias, ...account });
+  })
+);
+
+// POST /api/results — save a finished attempt, update stats and unlock achievements
+router.post(
+  '/',
+  validateBody(resultSchema),
+  asyncHandler(async (req, res) => {
+    const attempt = { ...req.body, userId: req.user.userId };
+    const { result, unlocked, achievements, stats, quests, newlyCompletedQuests, buffs } =
+      await progressService.recordAttempt(attempt);
+    res.json({
+      ok: true,
+      stored: true,
+      resultId: String(result._id),
+      unlocked,
+      achievements,
+      stats,
+      quests,
+      newlyCompletedQuests,
+      buffs
+    });
+  })
+);
 
 module.exports = router;

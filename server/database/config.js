@@ -1,8 +1,9 @@
 const mongoose = require('mongoose');
+const { logger } = require('../lib/logger');
 
 async function connectDB(uri) {
   if (!uri) {
-    console.warn('[db] DB_URI is not set — running without database (history and archive disabled)');
+    logger.warn('DB_URI is not set — running without database (history and archive disabled)');
     return false;
   }
 
@@ -13,17 +14,17 @@ async function connectDB(uri) {
   for (let i = 1; i <= attempts; i += 1) {
     try {
       await mongoose.connect(uri, { serverSelectionTimeoutMS: 5000 });
-      console.log('[db] connected to MongoDB');
+      logger.info('connected to MongoDB');
       return true;
     } catch (err) {
-      console.error(`[db] connection attempt ${i}/${attempts} failed: ${err.message}`);
+      logger.error('MongoDB connection attempt failed', { attempt: i, attempts, err });
       if (i < attempts) {
         await new Promise((resolve) => setTimeout(resolve, delayMs));
       }
     }
   }
 
-  console.warn('[db] server continues without database');
+  logger.warn('server continues without database');
   return false;
 }
 

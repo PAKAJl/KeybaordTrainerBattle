@@ -1,84 +1,101 @@
-# Keyboard Trainer Battle
+# Keyboard Trainer
 
 ## Project Overview
 
-This is a local-network "keyboard boss battle" training app with separate admin and student interfaces. Students connect over Wi-Fi and damage a shared boss with every correct keystroke. Damage depends on typing speed, error-free streak (combo), and accuracy; critical hits are possible. The teacher configures the boss and monitors the battle in real time.
+This is a keyboard training application with separate admin and user interfaces connected via local Wi-Fi network. The system allows teachers (admin) to monitor overall typing results of students/users.
 
 ## Stack & Technologies
 
 - Frontend: HTML, CSS, native JavaScript
-- Backend: Node.js, Express, Socket.IO
-- Database: MongoDB (mongoose), with in-memory fallback when DB is unavailable
+- Backend: Node.js, Express
+- Database: Non-relational database (MongoDB, etc.)
 - Networking: Local Wi-Fi network connection between admin and user devices
 
 ## Project Structure
 
-- `admin/` - Admin interface (boss setup, live battle dashboard, archive, texts, settings)
-- `user/` - Student interface (login, text selection, typing battle, result)
-- `server/` - Express + Socket.IO server, routes, round/boss manager
-- `public/` - Shared static assets (`common.css/js`) and boss images
-- `public/bosses/` - Boss images (add new files here to make them selectable)
-- `database/` - DB seed/default texts
+- `admin/` - Admin interface for teachers
+- `user/` - User interface for students
+- `server/` - Express server with database connection  
+- `public/` - Shared static assets
+- `database/` - Database configuration and connection logic
 
 ## Key Commands
 
 ### Development
-- Install dependencies: `npm install`
 - Start development server: `npm run dev`
 - Run server: `npm start` or `node server/app.js`
-- Seed texts: `npm run seed`
+- Install dependencies: `npm install`
 
-### Docker
-- Start (auto-detect LAN IP): `npm run docker:up`
-- Stop: `npm run docker:down`
+### Database
+- Connect to database: Database connection configured in `server/database/config.js`
+- Seed initial data: `npm run seed` (if available)
 
 ## Network Configuration
 
-- Both admin and student devices must be on the same local Wi-Fi network.
-- Server listens on `0.0.0.0:3000`.
-- Admin: `http://[server-ip]:3000/admin`
-- Student: `http://[server-ip]:3000/user`
+### Connection Requirements  
+- Both admin and user devices must be connected to the same local Wi-Fi network
+- Server must be accessible on the local network
+- Port 3000 (default) should be open for connections
 
-## Boss Battle Mechanics
+### Admin Interface Access
+- Access via: `http://[server-ip]:3000/admin`
+- Default credentials: admin user (specific login details may be in `.env` file)
 
-- The teacher configures a boss before starting a session: name, image (from `public/bosses/`), max HP, regeneration (HP/sec).
-- Boss state is shared for the whole session and authoritative on the server (`server/rounds.js`).
-- Each correct keystroke deals damage: `(cpm + streak) * accuracyFactor`.
-  - `cpm` = current typing speed (chars/min).
-  - `streak` = consecutive correct keystrokes (combo), resets on error.
-  - `accuracyFactor` = accuracy% / 100.
-- Critical hit chance = `accuracyFactor / 2` (50% at 100% accuracy). Crit multiplies damage by 3.
-- Boss regeneration is applied on server ticks (HP/sec), capped at max HP.
-- At HP <= 0 the boss is defeated (victory state). The teacher ends/saves the session manually.
+### User Interface Access  
+- Access via: `http://[server-ip]:3000/user`
+- Users connect through local network automatically
+
+## Database Notes
+
+This is a non-relational database setup. Key aspects:
+- Data stored as documents/records
+- No relationships between entities (unlike relational models)
+- Schema flexibility for user typing metrics
+
+The database connection should be configured using `process.env.MONGODB_URI` or similar environment variable.
 
 ## Admin Functionality
 
-- Log in with admin password.
-- Configure boss (name, image, HP, regen) and start a session.
-- See shared boss HP/image, live total damage, and floating `-damage` popups.
-- View live participant table (can be hidden in settings).
-- Finish session with a label (saved to archive), view archive, manage texts.
+Admin can view:
+- Overall accuracy statistics
+- Typed symbols count
+- Typing speed metrics
+- Individual user performance tracking
+- Group results overview
 
 ## User Functionality
 
-- Log in with alias + personal code.
-- Select a text and type in single-line "tape" mode (current char centered).
-- See boss image/HP, personal speed/accuracy/errors/current damage.
-- Deal damage on correct keystrokes; see `-damage` float and boss hit animation.
-- Crits deal x3 damage.
+Users can:
+- Practice typing exercises
+- See real-time typing feedback
+- Monitor their own progress
+- Access various text samples for training
 
 ## Environment Variables
 
-- `PORT` - Server port (default: 3000)
-- `DB_URI` - MongoDB connection string
-- `ADMIN_PASSWORD` - Admin password
-- `JWT_SECRET` - Admin token secret (falls back to `ADMIN_PASSWORD`)
-- `NETWORK_IP` - Server LAN IP for logs
-- `AUTO_SEED` - Auto-seed texts when DB is empty
-- `SEED_DEMO_USER` - Create demo student on seed
+Required environment variables (typically in `.env` file):
+- `PORT` - Server port (default: 3000) 
+- `DB_URI` - Database connection string
+- `ADMIN_PASSWORD` - Admin authentication password
+- `NETWORK_IP` - Server IP address for local network access
 
-## Development Notes
+## Development Workflow
 
-- Socket.IO client is served locally from `/vendor` (works without internet).
-- Frontend changes in `admin/`, `user/`, `public/` are picked up on refresh; server changes require restart.
-- Add boss images to `public/bosses/` (png/jpg/webp/svg/gif) to make them available in admin setup.
+1. Start database server (if not running locally)
+2. Run `npm install` to install dependencies
+3. Start server: `npm run dev`
+4. Access interfaces via browser at:
+   - Admin: `http://[server-ip]:3000/admin`
+   - User: `http://[server-ip]:3000/user`
+5. Make changes in appropriate directories (admin/, user/, server/)
+6. Server auto-restarts on code changes during development
+
+## Tips for Development
+
+- All network communication happens over local Wi-Fi
+- Admin and user interfaces must be on the same network segment 
+- Test database connectivity before deploying
+- Ensure correct port forwarding or firewall settings if using external access
+- Consider mobile responsiveness for both admin and user interfaces
+
+> This project implements a local network keyboard training system with separate interfaces for administrators and users.

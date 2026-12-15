@@ -1,6 +1,7 @@
 const mongoose = require('mongoose');
 
-// Snapshot of a finished boss-battle session.
+// Snapshot of a finished round (session). Aggregates only + session label.
+// participants[].userId is the hook for a future per-student progress feature.
 const roundSchema = new mongoose.Schema(
   {
     label: { type: String, required: true, trim: true },
@@ -8,17 +9,17 @@ const roundSchema = new mongoose.Schema(
     finishedAt: { type: Date, default: Date.now },
     totalChars: { type: Number, default: 0 },
     totalDamage: { type: Number, default: 0 },
+    boss: {
+      name: { type: String },
+      image: { type: String },
+      maxHp: { type: Number },
+      hp: { type: Number },
+      regen: { type: Number },
+      defeated: { type: Boolean, default: false }
+    },
     participantsCount: { type: Number, default: 0 },
     avgCpm: { type: Number, default: 0 },
     avgAccuracy: { type: Number, default: 0 },
-    boss: {
-      name: { type: String, default: '' },
-      image: { type: String, default: '' },
-      maxHp: { type: Number, default: 0 },
-      hp: { type: Number, default: 0 },
-      regen: { type: Number, default: 0 },
-      defeated: { type: Boolean, default: false }
-    },
     participants: [
       {
         alias: { type: String, required: true },
@@ -28,6 +29,7 @@ const roundSchema = new mongoose.Schema(
         cpm: { type: Number, default: 0 },
         accuracy: { type: Number, default: 0 },
         crits: { type: Number, default: 0 },
+        itemsCount: { type: Number, default: 0 },
         share: { type: Number, default: 0 }
       }
     ]

@@ -1,0 +1,15 @@
+{
+  "id": "moss_shield",
+  "name": "Мшистый щит",
+  "rarity": "common",
+  "dropChance": 0.026,
+  "damageMultiplier": 1.02,
+  "damageAdd": 2,
+  "autoDamagePerSec": 0,
+  "critChanceAdd": 0,
+  "critMultiplier": 0,
+  "autoDamageMultiplier": 0,
+  "streakMultiplier": 0,
+  "regenReduction": 0.02,
+  "dropChanceMultiplier": 0
+}

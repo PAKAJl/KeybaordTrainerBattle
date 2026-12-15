@@ -3,18 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Keyboard Trainer Battle — Бой</title>
+  <title>Keyboard Trainer — Тренажёр</title>
+  <link rel="stylesheet" href="/public/fonts/fonts.css" />
   <link rel="stylesheet" href="/public/common.css" />
   <link rel="stylesheet" href="user.css" />
 </head>
-<body>
+<body class="user-app">
   <div class="container">
 
     <!-- Screen 1: login -->
     <section id="screen-login" class="screen">
       <div class="card login-card">
-        <h1>⚔️ Keyboard Trainer Battle</h1>
-        <p class="muted">Вход для ученика: придумайте псевдоним и введите персональный код.</p>
+        <button type="button" class="icon-btn login-theme js-theme-toggle" aria-label="Переключить тему"></button>
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="13" rx="3"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M6 13h.01M18 13h.01M8 16h8"/></svg>
+        </div>
+        <h1>Keyboard Trainer</h1>
+        <p class="muted login-lead">Придумайте псевдоним и введите персональный код — и можно печатать.</p>
         <label class="field">
           <span>Псевдоним</span>
           <input id="login-alias" type="text" maxlength="24" placeholder="Никнейм (Имя)" autocomplete="off" />
@@ -23,110 +28,298 @@
           <span>Код доступа</span>
           <input id="login-code" type="text" maxlength="32" placeholder="Придумай свой или введи существующий" autocomplete="off" />
         </label>
-        <button id="login-btn" class="btn">Войти</button>
-        <div id="login-error" class="error"></div>
+        <button id="login-btn" class="btn block">Войти</button>
+        <div id="login-error" class="error" role="alert"></div>
+        <p class="app-version" data-app-version>Keyboard Trainer</p>
       </div>
     </section>
 
     <!-- Screen 2: text selection -->
     <section id="screen-texts" class="screen hidden">
       <header class="topbar">
-        <div>
-          <h2>Выберите текст</h2>
-          <p class="muted">Вы вошли как <b id="texts-alias"></b></p>
+        <div class="brand">
+          <span class="brand-mark small" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="13" rx="3"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M6 13h.01M18 13h.01M8 16h8"/></svg>
+          </span>
+          <span class="brand-name">Keyboard Trainer</span>
         </div>
-        <button id="logout-btn" class="btn secondary">Выйти</button>
+        <div class="topbar-actions">
+          <div class="user-chip" title="Вы вошли как">
+            <span class="user-avatar" id="texts-avatar" aria-hidden="true"></span>
+            <b id="texts-alias"></b>
+          </div>
+          <button id="account-btn" class="btn secondary small">Профиль</button>
+          <button type="button" class="icon-btn js-theme-toggle" aria-label="Переключить тему"></button>
+          <button id="logout-btn" class="btn secondary small">Выйти</button>
+        </div>
       </header>
 
-      <div id="round-bar" class="round-bar boss-bar hidden">
-        <div class="boss-bar-left">
-          <img id="round-boss-img" class="boss-bar-img" alt="" />
-          <div>
-            <div class="round-live">● БОЙ АКТИВЕН</div>
-            <div id="round-boss-name" class="boss-bar-name">Босс</div>
-          </div>
+      <div id="progress-summary" class="summary-row hidden">
+        <div class="summary-chip">
+          <span class="summary-icon" aria-hidden="true">🏆</span>
+          <div><b id="summary-ach">0</b><span>достижения</span></div>
         </div>
-        <div class="boss-bar-mid">
-          <div class="hp-track small"><div id="round-boss-hp-fill" class="hp-fill"></div></div>
-          <div class="hp-meta"><span id="round-boss-hp-text">0 / 0 HP</span></div>
+        <div class="summary-chip">
+          <span class="summary-icon" aria-hidden="true">🔥</span>
+          <div><b id="summary-streak">0</b><span>дней подряд</span></div>
         </div>
-        <div class="round-stat">
-          <b id="round-my-share">0%</b>
-          <span>мой вклад</span>
+        <div class="summary-chip">
+          <span class="summary-icon" aria-hidden="true">⌨</span>
+          <div><b id="summary-chars">0</b><span>символов всего</span></div>
         </div>
       </div>
 
+      <div id="round-bar" class="card round-bar boss-bar hidden">
+        <div class="boss-bar-head">
+          <div class="round-live"><span class="live-dot" aria-hidden="true"></span><span id="round-live-label">СЕССИЯ АКТИВНА</span></div>
+        </div>
+        <div class="boss-bar-body">
+          <div class="boss-bar-main boss-only">
+            <img id="round-boss-img" class="boss-bar-img" alt="" />
+            <div class="boss-bar-info">
+              <div id="round-boss-name" class="boss-bar-name">Босс</div>
+              <div class="hp-track"><div id="round-boss-hp-fill" class="hp-fill"></div></div>
+              <div class="hp-meta">
+                <span id="round-boss-hp-text">0 / 0 HP</span>
+                <span id="round-boss-regen" class="muted"></span>
+              </div>
+            </div>
+          </div>
+          <div class="round-stats">
+            <div class="round-stat boss-only">
+              <b id="round-my-damage">0</b>
+              <span>мой урон</span>
+            </div>
+            <div class="round-stat">
+              <b id="round-total">0</b>
+              <span>символов всего</span>
+            </div>
+            <div class="round-stat">
+              <b id="round-my-share">0%</b>
+              <span>мой вклад</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="library-head">
+        <div>
+          <h2>Выберите текст</h2>
+          <p class="muted library-sub">Нажмите на карточку — тренировка начнётся сразу.</p>
+        </div>
+        <label class="search-box">
+          <span class="sr-only">Поиск по текстам</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="text-search" type="search" placeholder="Поиск по названию или тексту…" autocomplete="off" />
+        </label>
+      </div>
+
+      <div class="filters-bar">
+        <div class="chip-group" role="group" aria-label="Язык">
+          <button type="button" class="chip active" data-filter-lang="all" aria-pressed="true">Все языки</button>
+          <button type="button" class="chip" data-filter-lang="ru" aria-pressed="false">Русский</button>
+          <button type="button" class="chip" data-filter-lang="en" aria-pressed="false">English</button>
+        </div>
+        <div class="chip-group" role="group" aria-label="Уровень">
+          <button type="button" class="chip active" data-filter-level="all" aria-pressed="true">Любой уровень</button>
+          <button type="button" class="chip" data-filter-level="easy" aria-pressed="false">Лёгкий</button>
+          <button type="button" class="chip" data-filter-level="medium" aria-pressed="false">Средний</button>
+          <button type="button" class="chip" data-filter-level="hard" aria-pressed="false">Сложный</button>
+        </div>
+        <span id="texts-count" class="muted texts-count" aria-live="polite"></span>
+      </div>
+
       <div id="texts-list" class="texts-grid"></div>
+      <div id="texts-empty" class="card empty-state hidden">
+        <div class="empty-icon" aria-hidden="true">🔍</div>
+        <h3>Ничего не нашлось</h3>
+        <p class="muted">Попробуйте изменить запрос или сбросить фильтры.</p>
+        <button type="button" id="texts-reset-filters" class="btn secondary small">Сбросить фильтры</button>
+      </div>
     </section>
 
     <!-- Screen 3: trainer -->
     <section id="screen-trainer" class="screen hidden">
-      <header class="topbar">
-        <button id="back-btn" class="btn secondary">← К текстам</button>
-        <div class="live-stats">
-          <div class="stat"><b id="stat-cpm">0</b><span>симв/мин</span></div>
+      <header class="topbar trainer-topbar">
+        <div class="trainer-top-left">
+          <button id="back-btn" class="btn ghost small">← К текстам</button>
+          <div class="trainer-title-wrap">
+            <span class="trainer-eyebrow">Тренировка</span>
+            <h2 id="trainer-title" class="trainer-title">—</h2>
+          </div>
+        </div>
+        <div class="live-stats" role="group" aria-label="Текущие показатели">
+          <div class="stat stat-main"><b id="stat-cpm">0</b><span>симв/мин</span></div>
           <div class="stat"><b id="stat-accuracy">100%</b><span>точность</span></div>
           <div class="stat"><b id="stat-errors">0</b><span>ошибки</span></div>
-          <div class="stat damage-stat"><b id="stat-damage">0</b><span>урон</span></div>
+          <div class="stat"><b id="stat-progress">0%</b><span>прогресс</span></div>
+          <div class="stat"><b id="stat-time">0:00</b><span>время</span></div>
         </div>
-        <button id="stop-btn" class="btn danger">Стоп</button>
+        <button id="stop-btn" class="btn danger small">Стоп</button>
       </header>
 
-      <div id="trainer-round" class="round-bar boss-bar hidden">
-        <div class="boss-bar-left">
-          <img id="trainer-boss-img" class="boss-bar-img" alt="" />
-          <div>
-            <div id="trainer-boss-live" class="round-live">● БОЙ АКТИВЕН</div>
-            <div id="trainer-boss-name" class="boss-bar-name">Босс</div>
+      <div id="trainer-round" class="card round-bar boss-bar trainer-boss-bar hidden">
+        <div class="boss-bar-head">
+          <div class="round-live"><span class="live-dot" aria-hidden="true"></span><span id="trainer-boss-live">БОЙ АКТИВЕН</span></div>
+          <span id="trainer-boss-regen" class="muted boss-only"></span>
+        </div>
+        <div class="boss-bar-body">
+          <div class="boss-bar-main boss-only">
+            <img id="trainer-boss-img" class="boss-bar-img" alt="" />
+            <div class="boss-bar-info">
+              <div id="trainer-boss-name" class="boss-bar-name">Босс</div>
+              <div class="hp-track"><div id="trainer-boss-hp-fill" class="hp-fill"></div></div>
+              <div class="hp-meta"><span id="trainer-boss-hp-text">0 / 0 HP</span></div>
+            </div>
+          </div>
+          <div class="round-stats">
+            <div class="round-stat boss-only"><b id="stat-damage">0</b><span>мой урон</span></div>
+            <div class="round-stat boss-only"><b id="stat-crits">0</b><span>криты</span></div>
+            <div class="round-stat"><b id="trainer-round-share">0%</b><span>мой вклад</span></div>
+            <div class="round-stat"><b id="trainer-round-total">0</b><span>символов всего</span></div>
           </div>
         </div>
-        <div class="boss-bar-mid">
-          <div class="hp-track small"><div id="trainer-boss-hp-fill" class="hp-fill"></div></div>
-          <div class="hp-meta"><span id="trainer-boss-hp-text">0 / 0 HP</span></div>
-        </div>
-        <div class="round-stat"><b id="trainer-round-share">0%</b><span>мой вклад</span></div>
       </div>
 
-      <div class="card trainer-card">
-        <div class="battle-arena">
-          <div class="boss-visual">
-            <div class="boss-image-wrap">
-              <img id="trainer-boss-image" class="boss-image" alt="Босс" />
-              <div id="boss-hit-fx" class="boss-hit-fx"></div>
-              <div id="damage-floats" class="damage-floats"></div>
-            </div>
-            <div id="boss-defeated-banner" class="boss-defeated-banner hidden">🏆 БОСС ПОВЕРЖЕН!</div>
+      <div id="layout-hint" class="layout-hint hidden" role="status" aria-live="polite"></div>
+
+      <div id="battle-arena" class="card trainer-card battle-arena classic">
+        <div class="boss-visual boss-only">
+          <div class="boss-image-wrap">
+            <img id="trainer-boss-image" class="boss-image" alt="Босс" />
+            <div id="boss-hit-fx" class="boss-hit-fx" aria-hidden="true"></div>
           </div>
-          <div class="trainer-main">
-            <div class="tape-viewport" id="tape-viewport">
-              <div class="tape-center-marker"></div>
-              <div id="target-text" class="target-text tape"></div>
-            </div>
+          <div id="damage-floats" class="damage-floats" aria-hidden="true"></div>
+          <div id="boss-defeated-banner" class="boss-defeated-banner hidden">🏆 БОСС ПОВЕРЖЕН!</div>
+        </div>
+        <div class="trainer-main">
+          <div class="tape-viewport" id="tape-viewport">
+            <div class="tape-center-marker" aria-hidden="true"></div>
+            <div id="target-text" class="target-text tape" aria-label="Текст для набора"></div>
+          </div>
+          <div class="progress-row">
             <div class="progress-track"><div id="progress-fill" class="progress-fill"></div></div>
-            <p class="hint muted">Печатайте текст. Текущий символ — по центру. Enter — новая строка. Ошибки подсвечиваются красным.</p>
-            <div id="focus-hint" class="focus-hint hidden">⏸ Нажмите сюда, чтобы продолжить</div>
-            <div class="inventory-wrap">
-              <div class="inventory-title muted">Предметы <span id="inventory-count" class="inventory-count">0</span></div>
-              <div id="inventory-bar" class="inventory-bar"></div>
+          </div>
+          <p class="hint muted">Печатайте текст. Текущий символ — по центру. <kbd>Enter</kbd> — новая строка, <kbd>Esc</kbd> — завершить попытку.</p>
+          <div id="inventory-wrap" class="inventory-wrap hidden">
+            <div class="inventory-title muted">Предметы <span id="inventory-count" class="inventory-count">0</span></div>
+            <div id="inventory-bar" class="inventory-bar"></div>
+          </div>
+          <div id="focus-hint" class="focus-hint hidden" role="button" tabindex="0">
+            <div class="focus-hint-inner">
+              <span class="focus-icon" aria-hidden="true">⏸</span>
+              <b>Пауза</b>
+              <span class="muted">Нажмите, чтобы продолжить</span>
             </div>
           </div>
         </div>
       </div>
+
       <div class="dock">
-        <div id="combo" class="combo hidden">Комбо x0</div>
+        <div class="dock-bar">
+          <div id="combo" class="combo hidden">Комбо x0</div>
+          <button type="button" id="kb-toggle" class="kb-toggle" aria-pressed="true">Скрыть клавиатуру</button>
+        </div>
         <div id="keyboard" class="keyboard hidden" aria-hidden="true"></div>
       </div>
     </section>
 
-    <!-- Screen 4: result -->
+    <!-- Screen 4: account -->
+    <section id="screen-account" class="screen hidden">
+      <header class="topbar">
+        <div class="trainer-top-left">
+          <button id="account-back-btn" class="btn ghost small">← К текстам</button>
+          <div class="trainer-title-wrap">
+            <span class="trainer-eyebrow">Аккаунт</span>
+            <h2 class="trainer-title">Профиль и прогресс</h2>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" class="icon-btn js-theme-toggle" aria-label="Переключить тему"></button>
+          <button id="account-logout-btn" class="btn secondary small">Выйти</button>
+        </div>
+      </header>
+
+      <div id="account-loading" class="account-loading">
+        <div class="card skeleton skeleton-card"></div>
+        <div class="card skeleton skeleton-card"></div>
+      </div>
+      <div id="account-error" class="card empty-state hidden">
+        <div class="empty-icon" aria-hidden="true">⚠️</div>
+        <h3>Не удалось загрузить профиль</h3>
+        <p id="account-error-text" class="muted">Попробуйте позже.</p>
+        <button id="account-retry-btn" class="btn secondary small">Повторить</button>
+      </div>
+      <div id="account-content" class="hidden">
+        <div class="card account-hero">
+          <span id="account-avatar" class="account-avatar" aria-hidden="true"></span>
+          <div>
+            <h1 id="account-alias">—</h1>
+            <p class="muted account-sub">Личная статистика за всё время и последние сессии</p>
+          </div>
+          <div class="account-hero-badges">
+            <span id="account-hero-ach" class="account-pill">🏆 0 достижений</span>
+            <span id="account-hero-level" class="account-pill">🧭 0 квестов</span>
+          </div>
+        </div>
+
+        <section class="account-section">
+          <h2>За всё время</h2>
+          <div id="account-stats" class="account-stats"></div>
+        </section>
+
+        <section class="account-section">
+          <div class="section-head">
+            <h2>Постоянные усилители</h2>
+            <span id="account-buffs-progress" class="muted"></span>
+          </div>
+          <p class="muted section-sub">Небольшие награды за квесты, которые действуют на аккаунт навсегда.</p>
+          <div id="account-buffs" class="buff-grid"></div>
+        </section>
+
+        <section class="account-section">
+          <div class="section-head">
+            <h2>Квесты</h2>
+            <span id="account-quests-progress" class="muted"></span>
+          </div>
+          <div id="account-quests" class="quest-list"></div>
+        </section>
+
+        <section class="account-section">
+          <div class="section-head">
+            <h2>Достижения</h2>
+            <span id="account-ach-progress" class="muted"></span>
+          </div>
+          <div id="account-achievements" class="ach-groups"></div>
+        </section>
+
+        <section class="account-section">
+          <h2>Последние сессии</h2>
+          <div id="account-sessions" class="session-list"></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- Screen 5: result -->
     <section id="screen-result" class="screen hidden">
       <div class="card result-card">
-        <h1>Результат 🎉</h1>
+        <div id="result-record" class="record-badge hidden">🏅 <span id="result-record-text">Новый личный рекорд!</span></div>
+        <h1>Результат <span aria-hidden="true">🎉</span></h1>
+        <p class="muted result-lead">Попытка записана в статистику</p>
+        <div class="result-hero">
+          <div class="result-item hero">
+            <b id="result-cpm">0</b>
+            <span>симв/мин</span>
+          </div>
+          <div class="result-item ring-item">
+            <b id="result-accuracy">0%</b>
+            <span>точность</span>
+          </div>
+        </div>
         <div class="result-grid">
-          <div class="result-item"><b id="result-cpm">0</b><span>симв/мин</span></div>
-          <div class="result-item"><b id="result-accuracy">0%</b><span>точность</span></div>
           <div class="result-item"><b id="result-chars">0</b><span>символов</span></div>
           <div class="result-item"><b id="result-time">0с</b><span>время</span></div>
+          <div class="result-item"><b id="result-combo">0</b><span>макс. комбо</span></div>
         </div>
         <div id="result-achievements" class="result-achievements hidden">
           <h3>Достижения <span id="result-ach-count" class="muted"></span></h3>
@@ -144,7 +337,6 @@
   <div id="ach-toasts" class="ach-toasts" aria-live="polite"></div>
 
   <script src="/vendor/socket.io.min.js"></script>
-  <script src="/public/common.js"></script>
-  <script src="user.js"></script>
+  <script type="module" src="user.js"></script>
 </body>
 </html>

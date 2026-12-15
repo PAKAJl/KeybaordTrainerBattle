@@ -1,0 +1,15 @@
+{
+  "id": "storm_harness",
+  "name": "Гроза",
+  "rarity": "unique",
+  "dropChance": 0.0025,
+  "damageMultiplier": 1.1,
+  "damageAdd": 22,
+  "autoDamagePerSec": 25,
+  "critChanceAdd": 0,
+  "critMultiplier": 0,
+  "autoDamageMultiplier": 0,
+  "streakMultiplier": 1.18,
+  "regenReduction": 0,
+  "dropChanceMultiplier": 0
+}

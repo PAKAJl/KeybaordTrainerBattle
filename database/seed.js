@@ -2,6 +2,7 @@ require('dotenv').config();
 
 const mongoose = require('mongoose');
 const { connectDB } = require('../server/database/config');
+const { logger } = require('../server/lib/logger');
 const { ensureSeedData } = require('./seedData');
 
 // Resets the texts collection to exactly match database/defaultTexts.js:
@@ -10,7 +11,7 @@ const { ensureSeedData } = require('./seedData');
 async function seed() {
   const ok = await connectDB(process.env.DB_URI);
   if (!ok) {
-    console.error('[seed] cannot connect to DB — check DB_URI in .env');
+    logger.error('cannot connect to DB — check DB_URI in .env');
     process.exit(1);
   }
 
@@ -21,10 +22,10 @@ async function seed() {
   });
 
   await mongoose.disconnect();
-  console.log('[seed] done');
+  logger.info('seed done');
 }
 
 seed().catch((err) => {
-  console.error('[seed] failed:', err);
+  logger.error('seed failed', { err });
   process.exit(1);
 });

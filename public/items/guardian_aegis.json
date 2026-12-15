@@ -1,0 +1,15 @@
+{
+  "id": "guardian_aegis",
+  "name": "Эгида",
+  "rarity": "unique",
+  "dropChance": 0.002,
+  "damageMultiplier": 1.1,
+  "damageAdd": 15,
+  "autoDamagePerSec": 0,
+  "critChanceAdd": 0.03,
+  "critMultiplier": 0,
+  "autoDamageMultiplier": 0,
+  "streakMultiplier": 0,
+  "regenReduction": 0.1,
+  "dropChanceMultiplier": 0
+}

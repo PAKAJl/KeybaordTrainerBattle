@@ -1,5 +1,6 @@
 const Text = require('../server/models/Text');
 const User = require('../server/models/User');
+const { logger } = require('../server/lib/logger');
 const defaultTexts = require('./defaultTexts');
 
 const DEMO_USER = { alias: 'Тест', code: '1234' };
@@ -16,9 +17,9 @@ async function ensureSeedData({ force = false, prune = false, withDemoUser = fal
       await Text.updateOne({ title: t.title }, { $set: t }, { upsert: true });
       textsUpserted += 1;
     }
-    console.log(`[seed] texts upserted: ${textsUpserted}`);
+    logger.info('texts upserted', { textsUpserted });
   } else {
-    console.log('[seed] texts already present — skipping');
+    logger.info('texts already present — skipping');
   }
 
   let textsRemoved = 0;
@@ -26,16 +27,17 @@ async function ensureSeedData({ force = false, prune = false, withDemoUser = fal
     const titles = defaultTexts.map((t) => t.title);
     const res = await Text.deleteMany({ title: { $nin: titles } });
     textsRemoved = res.deletedCount || 0;
-    console.log(`[seed] texts removed (not in defaultTexts.js): ${textsRemoved}`);
+    logger.info('texts removed (not in defaultTexts.js)', { textsRemoved });
   }
 
   let demoUserCreated = false;
   if (withDemoUser) {
     const res = await User.updateOne({ alias: DEMO_USER.alias }, { $set: DEMO_USER }, { upsert: true });
     demoUserCreated = res.upsertedCount > 0;
-    console.log(
-      `[seed] demo student ${demoUserCreated ? 'created' : 'already exists'}: alias="${DEMO_USER.alias}" code="${DEMO_USER.code}"`
-    );
+    logger.info('demo student seeded', {
+      status: demoUserCreated ? 'created' : 'already exists',
+      alias: DEMO_USER.alias
+    });
   }
 
   return { textsUpserted, textsRemoved, demoUserCreated };

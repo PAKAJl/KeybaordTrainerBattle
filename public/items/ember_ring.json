@@ -1,0 +1,15 @@
+{
+  "id": "ember_ring",
+  "name": "Тлеющее кольцо",
+  "rarity": "uncommon",
+  "dropChance": 0.014,
+  "damageMultiplier": 1.04,
+  "damageAdd": 3,
+  "autoDamagePerSec": 3,
+  "critChanceAdd": 0,
+  "critMultiplier": 0,
+  "autoDamageMultiplier": 0,
+  "streakMultiplier": 0,
+  "regenReduction": 0,
+  "dropChanceMultiplier": 0
+}
