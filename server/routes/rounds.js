@@ -1,5 +1,7 @@
 const express = require('express');
 const { verifyAdmin } = require('../middleware/auth');
+const { AppError, asyncHandler } = require('../middleware/errors');
+const { validateBody, roundFinishSchema } = require('../validation/http');
 const roundService = require('../services/roundService');
 const RoundManager = require('../rounds');
 
@@ -13,7 +15,7 @@ function createRoundsRouter(roundManager) {
   });
 
   // POST /api/rounds/start — begin a new boss battle session (admin)
-  router.post('/start', verifyAdmin, (req, res) => {
+  router.post('/start', verifyAdmin, (req, res, next) => {
     try {
       const boss = req.body && typeof req.body === 'object' ? req.body.boss || req.body : {};
       const state = roundManager.start({
@@ -24,32 +26,29 @@ function createRoundsRouter(roundManager) {
       });
       res.json(state);
     } catch (err) {
-      res.status(400).json({ error: err.message || 'Failed to start session' });
+      next(new AppError(400, 'round_start_failed', err.message || 'Failed to start session'));
     }
   });
 
   // POST /api/rounds/finish { label, save } — finish; save=false discards session
-  router.post('/finish', verifyAdmin, async (req, res) => {
-    const discard = req.body && req.body.save === false;
-    const label = String(req.body.label || '').trim();
-    if (!discard && !label) {
-      return res.status(400).json({ error: 'label (session name) is required' });
-    }
-    const snapshot = roundManager.finish(label || 'Без сохранения');
-    if (!snapshot) {
-      return res.status(400).json({ error: 'No active session to finish' });
-    }
-    if (discard) {
-      return res.json({ ok: true, saved: null, discarded: true });
-    }
-    try {
+  router.post(
+    '/finish',
+    verifyAdmin,
+    validateBody(roundFinishSchema),
+    asyncHandler(async (req, res) => {
+      const discard = req.body.save === false;
+      const label = req.body.label || '';
+      const snapshot = roundManager.finish(label || 'Без сохранения');
+      if (!snapshot) {
+        throw new AppError(400, 'no_active_round', 'No active session to finish');
+      }
+      if (discard) {
+        return res.json({ ok: true, saved: null, discarded: true });
+      }
       const saved = await roundService.saveRound(snapshot);
       res.json({ ok: true, saved });
-    } catch (err) {
-      console.error('[rounds] save failed:', err.message);
-      res.status(500).json({ error: 'Failed to save session' });
-    }
-  });
+    })
+  );
 
   // GET /api/rounds/current — current session state
   router.get('/current', (req, res) => {
@@ -57,14 +56,13 @@ function createRoundsRouter(roundManager) {
   });
 
   // GET /api/rounds/archive — list of saved sessions, newest first (admin)
-  router.get('/archive', verifyAdmin, async (req, res) => {
-    try {
+  router.get(
+    '/archive',
+    verifyAdmin,
+    asyncHandler(async (req, res) => {
       res.json(await roundService.listArchive());
-    } catch (err) {
-      console.error('[rounds] archive failed:', err.message);
-      res.status(500).json({ error: 'Failed to load archive' });
-    }
-  });
+    })
+  );
 
   return router;
 }

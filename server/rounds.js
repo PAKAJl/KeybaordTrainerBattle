@@ -2,6 +2,7 @@ const fs = require('fs');
 const path = require('path');
 const { nanoid } = require('nanoid');
 const { loadItemDefinitions } = require('./services/itemService');
+const { logger } = require('./lib/logger');
 
 const RARITY_ORDER = ['common', 'uncommon', 'rare', 'unique', 'legendary'];
 function nextRarity(rarity) {
@@ -123,7 +124,13 @@ class RoundManager {
 
     this.io.emit('round:started', this._state());
     this._startTicking();
-    console.log(`[round] started ${this.round.id} boss="${name}" hp=${maxHp} regen=${regen} items=${this.round.itemDefs.length}`);
+    logger.info('round started', {
+      roundId: this.round.id,
+      boss: name,
+      maxHp,
+      regen,
+      items: this.round.itemDefs.length
+    });
     return this.current();
   }
 
@@ -272,7 +279,7 @@ class RoundManager {
         this.round.boss.defeated = true;
         this.round.status = 'victory';
         this._stopTicking();
-        console.log(`[round] boss defeated in ${this.round.id}`);
+        logger.info('boss defeated', { roundId: this.round.id });
         this.io.emit('boss:defeated', this._state());
       }
     }
@@ -335,7 +342,7 @@ class RoundManager {
       this.round.boss.defeated = true;
       this.round.status = 'victory';
       this._stopTicking();
-      console.log(`[round] boss defeated by auto-damage in ${this.round.id}`);
+      logger.info('boss defeated by auto-damage', { roundId: this.round.id });
       this.io.emit('boss:defeated', this._state());
     }
     // Notify clients about auto-damage (for UI feedback / boss hp sync)
@@ -355,7 +362,13 @@ class RoundManager {
     this.round.status = 'finished';
     this._stopTicking();
     this.io.emit('round:finished', { id: state.id, label, boss: state.boss });
-    console.log(`[round] finished ${state.id} (${label}): damage=${state.totalDamage}`);
+    logger.info('round finished', {
+      roundId: state.id,
+      label,
+      totalChars: this.round.totalChars,
+      totalDamage: this.round.totalDamage,
+      participantsCount: state.participants.length
+    });
 
     const active = state.participants
       .filter((p) => p.chars > 0 || p.damage > 0)

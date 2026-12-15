@@ -1,5 +1,6 @@
 const fs = require('fs');
 const path = require('path');
+const { logger } = require('../lib/logger');
 
 const ITEMS_DIR = path.join(__dirname, '..', '..', 'public', 'items');
 const IMAGE_EXTS = ['.png', '.jpg', '.jpeg', '.webp', '.svg', '.gif'];
@@ -42,12 +43,12 @@ function loadItemDefinitions() {
           image: `/public/items/${encodeURIComponent(imageFile)}`
         });
       } catch (err) {
-        console.error(`[items] failed to load ${file}:`, err.message);
+        logger.warn('failed to load item definition', { file, err });
       }
     }
     return items;
   } catch (err) {
-    console.error('[items] failed to read items dir:', err.message);
+    logger.error('failed to read items dir', { err });
     return [];
   }
 }
