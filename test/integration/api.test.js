@@ -243,16 +243,32 @@ test('finish with save:false discards the round without archiving it', async () 
   assert.equal(after, before, 'discarded round must not be archived');
 });
 
-test('socket type events update the active boss round and are exposed by /api/rounds/current', async () => {
+test('socket type events update the active boss round and use the identity from the student token', async () => {
   const started = await startRound();
   assert.equal(started.active, true);
 
-  const socket = ioClient(srv.baseUrl, { transports: ['websocket'], forceNew: true });
+  const alias = uniqueAlias('SocketAnn');
+  const login = await api(srv.baseUrl, '/api/users/login', {
+    method: 'POST',
+    body: { alias, code: 'socket-code' }
+  });
+  assert.equal(login.status, 200);
+  assert.equal(typeof login.data.token, 'string');
+
+  const socket = ioClient(srv.baseUrl, {
+    transports: ['websocket'],
+    forceNew: true,
+    auth: { token: login.data.token }
+  });
+  const anonymous = ioClient(srv.baseUrl, { transports: ['websocket'], forceNew: true });
   try {
     await waitForSocket(socket);
+    await waitForSocket(anonymous);
+
+    // Payload tries to spoof another userId and alias; the server must ignore it.
     socket.emit('type', {
-      userId: 'socket-user-1',
-      alias: 'Socket Ann',
+      userId: 'spoofed-user-id',
+      alias: 'Spoofed Alias',
       chars: 7,
       cpm: 123.6,
       accuracy: 98.2,
@@ -262,7 +278,16 @@ test('socket type events update the active boss round and are exposed by /api/ro
     // Invalid payloads must not affect the round
     socket.emit('type', null);
     socket.emit('type', { userId: '', alias: 'Ghost', chars: 5 });
-    socket.emit('type', { userId: 'socket-user-1', alias: 'Socket Ann', chars: -10 });
+    socket.emit('type', { userId: 'spoofed-user-id', alias: 'Spoofed Alias', chars: -10 });
+
+    // A socket without a token must be ignored even with a valid payload
+    anonymous.emit('type', {
+      userId: 'anonymous-user',
+      alias: 'Anonymous',
+      chars: 50,
+      cpm: 100,
+      accuracy: 100
+    });
 
     let state;
     for (let i = 0; i < 40; i += 1) {
@@ -271,23 +296,26 @@ test('socket type events update the active boss round and are exposed by /api/ro
       if (state.totalChars === 7) break;
       await sleep(25);
     }
+    await sleep(100);
+    const finalState = (await api(srv.baseUrl, '/api/rounds/current')).data;
 
-    assert.equal(state.active, true);
-    assert.equal(state.totalChars, 7);
-    assert.equal(state.participants.length, 1);
-    const player = state.participants[0];
-    assert.equal(player.userId, 'socket-user-1');
-    assert.equal(player.alias, 'Socket Ann');
+    assert.equal(finalState.active, true);
+    assert.equal(finalState.totalChars, 7);
+    assert.equal(finalState.participants.length, 1);
+    const player = finalState.participants[0];
+    assert.equal(player.userId, login.data.userId);
+    assert.equal(player.alias, alias);
     assert.equal(player.chars, 7);
     assert.equal(player.cpm, 124);
     assert.equal(player.accuracy, 98);
     assert.equal(player.streak, 3);
     assert.ok(player.damage > 0, 'hit must deal damage');
-    assert.equal(state.totalDamage, player.damage);
-    assert.equal(state.boss.hp, Math.round((100000 - player.damage) * 10) / 10);
+    assert.equal(finalState.totalDamage, player.damage);
+    assert.equal(finalState.boss.hp, Math.round((100000 - player.damage) * 10) / 10);
     assert.equal(player.share, 100);
   } finally {
     socket.disconnect();
+    anonymous.disconnect();
     await finishRound(uniqueAlias('socket-round'));
   }
 });

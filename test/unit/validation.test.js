@@ -7,7 +7,7 @@ const {
   roundFinishSchema,
   textSchema,
   resultSchema,
-  resultsQuerySchema,
+  historyQuerySchema,
   validateBody,
   validateQuery
 } = require('../../server/validation/http');
@@ -131,7 +131,7 @@ test('textSchema rejects unknown lang/level types', () => {
   assert.equal(textSchema.safeParse({ title: 'x', content: 'y', level: ['easy'] }).success, false);
 });
 
-// ---------------- resultSchema / resultsQuerySchema ----------------
+// ---------------- resultSchema / historyQuerySchema ----------------
 
 test('resultSchema requires userId and fills numeric defaults', () => {
   assert.deepEqual(issueMessages(resultSchema.safeParse({})), ['userId is required']);
@@ -144,7 +144,9 @@ test('resultSchema requires userId and fills numeric defaults', () => {
     accuracy: 0,
     typedChars: 0,
     errors: 0,
-    duration: 0
+    duration: 0,
+    maxCombo: 0,
+    completed: false
   });
 });
 
@@ -156,13 +158,17 @@ test('resultSchema coerces numeric strings and enforces bounds', () => {
     accuracy: '98',
     typedChars: '40',
     errors: '2',
-    duration: '15'
+    duration: '15',
+    maxCombo: '7',
+    completed: true
   });
   assert.equal(parsed.cpm, 123.5);
   assert.equal(parsed.accuracy, 98);
   assert.equal(parsed.typedChars, 40);
   assert.equal(parsed.errors, 2);
   assert.equal(parsed.duration, 15);
+  assert.equal(parsed.maxCombo, 7);
+  assert.equal(parsed.completed, true);
 
   assert.equal(resultSchema.safeParse({ userId: 'u1', cpm: -1 }).success, false);
   assert.equal(resultSchema.safeParse({ userId: 'u1', cpm: 3001 }).success, false);
@@ -173,10 +179,37 @@ test('resultSchema coerces numeric strings and enforces bounds', () => {
   assert.equal(resultSchema.safeParse({ userId: 'u1', duration: 86401 }).success, false);
 });
 
-test('resultsQuerySchema allows missing userId but limits length', () => {
-  assert.deepEqual(resultsQuerySchema.parse({}), {});
-  assert.deepEqual(resultsQuerySchema.parse({ userId: ' u1 ' }), { userId: 'u1' });
-  assert.equal(resultsQuerySchema.safeParse({ userId: 'x'.repeat(65) }).success, false);
+test('resultSchema validates maxCombo and completed', () => {
+  assert.equal(resultSchema.safeParse({ userId: 'u1', maxCombo: 25 }).success, true);
+  assert.equal(resultSchema.safeParse({ userId: 'u1', maxCombo: 0 }).success, true);
+  assert.equal(resultSchema.safeParse({ userId: 'u1', maxCombo: 100000 }).success, true);
+  assert.equal(resultSchema.safeParse({ userId: 'u1', maxCombo: 100001 }).success, false);
+  assert.equal(resultSchema.safeParse({ userId: 'u1', maxCombo: -1 }).success, false);
+  assert.equal(resultSchema.safeParse({ userId: 'u1', maxCombo: 1.5 }).success, false);
+  assert.equal(resultSchema.safeParse({ userId: 'u1', maxCombo: 'many' }).success, false);
+
+  assert.equal(resultSchema.safeParse({ userId: 'u1', completed: 'yes' }).success, false);
+  assert.equal(resultSchema.safeParse({ userId: 'u1', completed: 1 }).success, false);
+  assert.equal(resultSchema.parse({ userId: 'u1', completed: true }).completed, true);
+  assert.equal(resultSchema.parse({ userId: 'u1' }).completed, false);
+});
+
+test('historyQuerySchema parses limit and before, ignoring unknown keys', () => {
+  assert.deepEqual(historyQuerySchema.parse({}), {});
+  assert.deepEqual(historyQuerySchema.parse({ limit: '10' }), { limit: 10 });
+  assert.deepEqual(historyQuerySchema.parse({ limit: 25, userId: 'x' }), { limit: 25 });
+  assert.equal(historyQuerySchema.safeParse({ limit: 1 }).success, true);
+  assert.equal(historyQuerySchema.safeParse({ limit: 100 }).success, true);
+  assert.equal(historyQuerySchema.safeParse({ limit: 0 }).success, false);
+  assert.equal(historyQuerySchema.safeParse({ limit: 101 }).success, false);
+  assert.equal(historyQuerySchema.safeParse({ limit: 2.5 }).success, false);
+  assert.equal(historyQuerySchema.safeParse({ limit: 'abc' }).success, false);
+
+  assert.equal(historyQuerySchema.parse({}).before, undefined);
+  const withDate = historyQuerySchema.parse({ before: '2026-01-02T03:04:05.000Z' });
+  assert.equal(withDate.before, '2026-01-02T03:04:05.000Z');
+  assert.equal(historyQuerySchema.safeParse({ before: 'not-a-date' }).success, false);
+  assert.equal(historyQuerySchema.safeParse({ before: '' }).success, true);
 });
 
 // ---------------- validate middleware ----------------
@@ -223,14 +256,14 @@ test('validateBody forwards an AppError with details on failure', () => {
 });
 
 test('validateQuery stores parsed data on req.validatedQuery', () => {
-  const middleware = validateQuery(resultsQuerySchema);
-  const req = { query: { userId: ' u1 ' } };
+  const middleware = validateQuery(historyQuerySchema);
+  const req = { query: { limit: '10' } };
   let called = false;
   middleware(req, fakeRes(), () => {
     called = true;
   });
   assert.equal(called, true);
-  assert.deepEqual(req.validatedQuery, { userId: 'u1' });
+  assert.deepEqual(req.validatedQuery, { limit: 10 });
 });
 
 // ---------------- socket typeEventSchema ----------------
@@ -257,7 +290,7 @@ test('typeEventSchema rejects oversized, malformed and out-of-range payloads', (
   assert.equal(typeEventSchema.safeParse(null).success, false);
   assert.equal(typeEventSchema.safeParse('type').success, false);
   assert.equal(typeEventSchema.safeParse({ userId: 'u1', chars: 999999 }).success, false);
-  assert.equal(typeEventSchema.safeParse({ userId: 'u1', chars: 501 }).success, false);
+  assert.equal(typeEventSchema.safeParse({ userId: 'u1', chars: 51 }).success, false);
   assert.equal(typeEventSchema.safeParse({ userId: 'u1', chars: 0 }).success, false);
   assert.equal(typeEventSchema.safeParse({ userId: 'u1', chars: -5 }).success, false);
   assert.equal(typeEventSchema.safeParse({ userId: 'u1', chars: 1.5 }).success, false);

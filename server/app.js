@@ -10,6 +10,7 @@ const { connectDB } = require('./database/config');
 const RoundManager = require('./rounds');
 const { ensureSeedData } = require('../database/seedData');
 const { logger } = require('./lib/logger');
+const { verifyUserToken } = require('./middleware/auth');
 const { requestLogger } = require('./middleware/requestLogger');
 const { errorHandler, notFoundHandler } = require('./middleware/errors');
 const { parseTypeEvent } = require('./validation/socket');
@@ -104,7 +105,15 @@ function createServer(options = {}) {
   app.use('/api', notFoundHandler);
   app.use(errorHandler);
 
-  // Realtime: students send batches of correct chars
+  // Realtime: authenticated students send batches of correct keystrokes (boss damage).
+  // Admin dashboards connect without a token and stay read-only observers.
+  io.use((socket, next) => {
+    const token = socket.handshake && socket.handshake.auth ? socket.handshake.auth.token : undefined;
+    const user = verifyUserToken(token);
+    if (user) socket.data.user = user;
+    next();
+  });
+
   io.on('connection', (socket) => {
     // Late joiners get the current session state immediately
     socket.emit('round:state', roundManager.current());
@@ -118,7 +127,20 @@ function createServer(options = {}) {
         });
         return;
       }
-      roundManager.addHit(parsed.data);
+      const user = socket.data.user;
+      if (!user) {
+        logger.debug('socket type event without user token', { socketId: socket.id });
+        return;
+      }
+      // Identity comes from the verified token; userId/alias from the payload are ignored.
+      roundManager.addHit({
+        userId: user.userId,
+        alias: user.alias,
+        chars: parsed.data.chars,
+        cpm: parsed.data.cpm,
+        accuracy: parsed.data.accuracy,
+        streak: parsed.data.streak
+      });
     });
   });
 

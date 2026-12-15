@@ -138,9 +138,32 @@ test('unknown non-API route stays a regular HTML 404', async () => {
   assert.match(contentType, /text\/html/);
 });
 
-test('results API validates input and keeps the current stub behaviour', async () => {
+test('results API requires a student token and validates input', async () => {
+  const noToken = await api(srv.baseUrl, '/api/results', {
+    method: 'POST',
+    body: { userId: 'u1', cpm: 100 }
+  });
+  assert.equal(noToken.status, 401);
+  assert.equal(noToken.data.code, 'auth_required');
+
+  const noTokenGet = await api(srv.baseUrl, '/api/results');
+  assert.equal(noTokenGet.status, 401);
+  assert.equal(noTokenGet.data.code, 'auth_required');
+
+  const badToken = await api(srv.baseUrl, '/api/results/summary', { token: 'not-a-jwt' });
+  assert.equal(badToken.status, 401);
+  assert.equal(badToken.data.code, 'invalid_token');
+
+  const login = await api(srv.baseUrl, '/api/users/login', {
+    method: 'POST',
+    body: { alias: uniqueAlias('results-api'), code: '1234' }
+  });
+  assert.equal(login.status, 200);
+  const userToken = login.data.token;
+
   const missingUser = await api(srv.baseUrl, '/api/results', {
     method: 'POST',
+    token: userToken,
     body: { cpm: 100 }
   });
   assert.equal(missingUser.status, 400);
@@ -149,6 +172,7 @@ test('results API validates input and keeps the current stub behaviour', async (
 
   const badBound = await api(srv.baseUrl, '/api/results', {
     method: 'POST',
+    token: userToken,
     body: { userId: 'u1', accuracy: 150 }
   });
   assert.equal(badBound.status, 400);
@@ -156,18 +180,46 @@ test('results API validates input and keeps the current stub behaviour', async (
 
   const ok = await api(srv.baseUrl, '/api/results', {
     method: 'POST',
-    body: { userId: 'u1', textId: 'text-1', cpm: '123.4', accuracy: '97', typedChars: '50', errors: '2', duration: '20' }
+    token: userToken,
+    body: {
+      userId: 'u1',
+      textId: 'text-1',
+      cpm: '123.4',
+      accuracy: '97',
+      typedChars: '50',
+      errors: '2',
+      duration: '20',
+      maxCombo: 5,
+      completed: true
+    }
   });
   assert.equal(ok.status, 200);
-  assert.deepEqual(ok.data, { ok: true, stored: false });
+  assert.equal(ok.data.ok, true);
+  assert.equal(ok.data.stored, true);
+  assert.equal(typeof ok.data.resultId, 'string');
+  assert.deepEqual(
+    ok.data.unlocked.map((u) => u.id),
+    ['first', 'typist', 'double', 'the-end']
+  );
+  assert.equal(ok.data.achievements.length, 4);
+  assert.equal(ok.data.stats.totalChars, 50);
 
-  const history = await api(srv.baseUrl, '/api/results?userId=u1');
+  const history = await api(srv.baseUrl, '/api/results', { token: userToken });
   assert.equal(history.status, 200);
-  assert.deepEqual(history.data, { supported: false, history: [] });
+  assert.equal(history.data.supported, true);
+  assert.equal(history.data.history.length, 1);
+  assert.equal(history.data.hasMore, false);
+  assert.equal(history.data.history[0].userId, login.data.userId);
+  assert.equal(history.data.history[0].maxCombo, 5);
+  assert.equal(history.data.history[0].completed, true);
 
-  const tooLongQuery = await api(srv.baseUrl, `/api/results?userId=${'x'.repeat(65)}`);
-  assert.equal(tooLongQuery.status, 400);
-  assert.equal(tooLongQuery.data.code, 'validation_error');
+  const badLimit = await api(srv.baseUrl, '/api/results?limit=0', { token: userToken });
+  assert.equal(badLimit.status, 400);
+  assert.equal(badLimit.data.code, 'validation_error');
+
+  const badBefore = await api(srv.baseUrl, '/api/results?before=not-a-date', { token: userToken });
+  assert.equal(badBefore.status, 400);
+  assert.equal(badBefore.data.code, 'validation_error');
 });
 
 test('socket rejects garbage and oversized batches without affecting the round', async () => {
@@ -179,20 +231,30 @@ test('socket rejects garbage and oversized batches without affecting the round',
   });
   assert.equal(started.status, 200);
 
-  const socket = ioClient(srv.baseUrl, { transports: ['websocket'], forceNew: true });
+  const login = await api(srv.baseUrl, '/api/users/login', {
+    method: 'POST',
+    body: { alias: uniqueAlias('valid-user'), code: '1234' }
+  });
+  assert.equal(login.status, 200);
+
+  const socket = ioClient(srv.baseUrl, {
+    transports: ['websocket'],
+    forceNew: true,
+    auth: { token: login.data.token }
+  });
   try {
     await waitForSocket(socket);
 
     // Valid batch first
-    socket.emit('type', { userId: 'valid-user', alias: 'Valid', chars: 5, cpm: 100, accuracy: 100 });
+    socket.emit('type', { userId: login.data.userId, alias: 'Valid', chars: 5, cpm: 100, accuracy: 100 });
 
     // Garbage / cheating attempts
-    socket.emit('type', { userId: 'valid-user', alias: 'Valid', chars: 999999 });
-    socket.emit('type', { userId: 'valid-user', alias: 'Valid', chars: 501 });
-    socket.emit('type', { userId: 'valid-user', alias: 'Valid', chars: -10 });
-    socket.emit('type', { userId: 'valid-user', alias: 'Valid', chars: '5' });
-    socket.emit('type', { userId: 'valid-user', alias: 'Valid', chars: 5, accuracy: 150 });
-    socket.emit('type', { userId: 'valid-user', alias: 'Valid', chars: 5, cpm: 99999 });
+    socket.emit('type', { userId: login.data.userId, alias: 'Valid', chars: 999999 });
+    socket.emit('type', { userId: login.data.userId, alias: 'Valid', chars: 501 });
+    socket.emit('type', { userId: login.data.userId, alias: 'Valid', chars: -10 });
+    socket.emit('type', { userId: login.data.userId, alias: 'Valid', chars: '5' });
+    socket.emit('type', { userId: login.data.userId, alias: 'Valid', chars: 5, accuracy: 150 });
+    socket.emit('type', { userId: login.data.userId, alias: 'Valid', chars: 5, cpm: 99999 });
     socket.emit('type', { userId: '', alias: 'Ghost', chars: 5 });
     socket.emit('type', 'garbage');
     socket.emit('type', null);

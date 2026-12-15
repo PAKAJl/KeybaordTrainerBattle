@@ -2,6 +2,7 @@ const express = require('express');
 const User = require('../models/User');
 const { isConnected } = require('../database/config');
 const { AppError, asyncHandler } = require('../middleware/errors');
+const { signUserToken } = require('../middleware/auth');
 const { validateBody, userLoginSchema } = require('../validation/http');
 
 const router = express.Router();
@@ -25,7 +26,7 @@ router.post(
       } else {
         user = await User.create({ alias, code });
       }
-      return res.json({ userId: String(user._id), alias: user.alias });
+      return res.json({ userId: String(user._id), alias: user.alias, token: signUserToken(user) });
     }
 
     const key = `${alias}|${code}`;
@@ -38,7 +39,7 @@ router.post(
       user = { _id: `mem-${memoryUsers.size + 1}`, alias, code };
       memoryUsers.set(key, user);
     }
-    res.json({ userId: user._id, alias: user.alias });
+    res.json({ userId: user._id, alias: user.alias, token: signUserToken(user) });
   })
 );
 

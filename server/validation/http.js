@@ -113,16 +113,36 @@ const resultSchema = z.object({
   accuracy: numberField({ max: 100, message: 'accuracy must be a number between 0 and 100' }),
   typedChars: numberField({ max: 100000, integer: true, message: 'typedChars must be a number between 0 and 100000' }),
   errors: numberField({ max: 100000, integer: true, message: 'errors must be a number between 0 and 100000' }),
-  duration: numberField({ max: 86400, message: 'duration must be a number between 0 and 86400' })
+  duration: numberField({ max: 86400, message: 'duration must be a number between 0 and 86400' }),
+  maxCombo: numberField({ max: 100000, integer: true, message: 'maxCombo must be a number between 0 and 100000' }),
+  completed: z
+    .boolean({ invalid_type_error: 'completed must be a boolean' })
+    .optional()
+    .default(false)
 });
 
-const resultsQuerySchema = z.object({
-  userId: trimmedString({
-    min: 1,
-    max: 64,
-    requiredMessage: 'userId is required',
-    maxMessage: 'userId is too long (max 64)'
-  }).optional()
+// GET /api/results?limit=&before= — own history pagination
+const historyQuerySchema = z.object({
+  limit: z.preprocess(
+    (value) => {
+      if (value === undefined || value === null || value === '') return undefined;
+      const n = Number(value);
+      return Number.isFinite(n) ? n : value;
+    },
+    z
+      .number({ invalid_type_error: 'limit must be a number' })
+      .int('limit must be an integer')
+      .min(1, 'limit must be between 1 and 100')
+      .max(100, 'limit must be between 1 and 100')
+      .optional()
+  ),
+  before: z.preprocess(
+    (value) => (value === undefined || value === null || value === '' ? undefined : value),
+    z
+      .string({ invalid_type_error: 'before must be a valid date' })
+      .refine((s) => !Number.isNaN(Date.parse(s)), 'before must be a valid date')
+      .optional()
+  )
 });
 
 // ---------------- Validation middleware ----------------
@@ -163,7 +183,7 @@ module.exports = {
   roundFinishSchema,
   textSchema,
   resultSchema,
-  resultsQuerySchema,
+  historyQuerySchema,
   validateBody,
   validateQuery,
   formatIssues
