@@ -3,10 +3,16 @@
   "version": "1.0.0",
   "description": "Local network keyboard boss-battle trainer with admin and user interfaces",
   "main": "server/app.js",
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "start": "node server/app.js",
     "dev": "nodemon server/app.js",
     "seed": "node database/seed.js",
+    "test": "node --test",
+    "test:watch": "node --test --watch",
+    "lint": "eslint .",
     "docker:up": "sh scripts/docker-up.sh",
     "docker:down": "docker compose down"
   },
@@ -19,6 +25,10 @@
     "socket.io": "^4.8.1"
   },
   "devDependencies": {
-    "nodemon": "^3.1.9"
+    "@eslint/js": "^9.39.5",
+    "eslint": "^9.39.5",
+    "globals": "^17.15.0",
+    "nodemon": "^3.1.9",
+    "socket.io-client": "^4.8.4"
   }
 }

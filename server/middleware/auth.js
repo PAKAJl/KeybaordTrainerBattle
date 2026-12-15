@@ -16,7 +16,7 @@ function verifyAdmin(req, res, next) {
     const payload = jwt.verify(token, SECRET);
     if (payload.role !== 'admin') throw new Error('wrong role');
     next();
-  } catch (err) {
+  } catch {
     return res.status(401).json({ error: 'Invalid or expired token' });
   }
 }
