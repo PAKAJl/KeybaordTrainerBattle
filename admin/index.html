@@ -117,16 +117,28 @@
 
         <div id="participants-card" class="card table-card">
           <h3>Участники (в реальном времени)</h3>
-          <table class="live-table">
+          <table class="live-table" id="participants-table">
             <thead>
               <tr>
-                <th>#</th>
-                <th>Псевдоним</th>
-                <th>Урон</th>
-                <th>Вклад</th>
-                <th>симв/мин</th>
-                <th>Точность</th>
-                <th>Криты</th>
+                <th scope="col">#</th>
+                <th scope="col" data-sort="alias" aria-sort="none">
+                  <button type="button" class="sort-btn">Псевдоним<span class="sort-indicator" aria-hidden="true"></span></button>
+                </th>
+                <th scope="col" data-sort="damage" aria-sort="descending">
+                  <button type="button" class="sort-btn">Урон<span class="sort-indicator" aria-hidden="true">▼</span></button>
+                </th>
+                <th scope="col" data-sort="share" aria-sort="none">
+                  <button type="button" class="sort-btn">Вклад<span class="sort-indicator" aria-hidden="true"></span></button>
+                </th>
+                <th scope="col" data-sort="cpm" aria-sort="none">
+                  <button type="button" class="sort-btn">симв/мин<span class="sort-indicator" aria-hidden="true"></span></button>
+                </th>
+                <th scope="col" data-sort="accuracy" aria-sort="none">
+                  <button type="button" class="sort-btn">Точность<span class="sort-indicator" aria-hidden="true"></span></button>
+                </th>
+                <th scope="col" data-sort="crits" aria-sort="none">
+                  <button type="button" class="sort-btn">Криты<span class="sort-indicator" aria-hidden="true"></span></button>
+                </th>
               </tr>
             </thead>
             <tbody id="participants-body">
@@ -215,8 +227,8 @@
       <div class="card settings-card">
         <label class="switch-row">
           <span class="switch-text">
-            <b>Показывать таблицу участников</b>
-            <small class="muted">Индивидуальная статистика учеников (псевдонимы, урон, скорость, вклад, точность) на дашборде.</small>
+            <b>Показывать статистику учеников</b>
+            <small class="muted">Таблица участников и всплывающие псевдонимы с уроном на дашборде. Когда выключено, на экране остаются только босс, общие счётчики и сводные карточки — окно можно показывать ученикам.</small>
           </span>
           <input id="show-individual" type="checkbox" class="switch" />
         </label>
@@ -225,8 +237,8 @@
 
     <!-- Finish modal: session label -->
     <div id="finish-modal" class="modal hidden">
-      <div class="card modal-card">
-        <h3>Подпись сессии</h3>
+      <div class="card modal-card" role="dialog" aria-modal="true" aria-labelledby="finish-modal-title">
+        <h3 id="finish-modal-title">Подпись сессии</h3>
         <p class="muted">Например: «2Б, урок 3». Для сохранения в архив нужна подпись. Можно завершить без сохранения.</p>
         <label class="field">
           <span>Название</span>
@@ -243,7 +255,7 @@
 
     <!-- Text edit modal -->
     <div id="text-modal" class="modal hidden">
-      <div class="card modal-card">
+      <div class="card modal-card" role="dialog" aria-modal="true" aria-labelledby="text-modal-title">
         <h3 id="text-modal-title">Новый текст</h3>
         <input id="text-id" type="hidden" />
         <label class="field">
@@ -282,7 +294,6 @@
   </div>
 
   <script src="/vendor/socket.io.min.js"></script>
-  <script src="/public/common.js"></script>
-  <script src="admin.js"></script>
+  <script type="module" src="admin.js"></script>
 </body>
 </html>

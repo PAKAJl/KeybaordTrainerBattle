@@ -22,15 +22,20 @@ module.exports = [
     }
   },
   {
-    files: ['public/**/*.js', 'user/**/*.js', 'admin/**/*.js'],
+    files: ['test/**/*.mjs'],
     languageOptions: {
       ecmaVersion: 2022,
-      sourceType: 'script',
-      globals: {
-        ...globals.browser,
-        io: 'readonly',
-        KT: 'readonly'
-      }
+      sourceType: 'module',
+      globals: { ...globals.node }
+    }
+  },
+  {
+    // Browser ES modules: shared libs, both interfaces.
+    files: ['public/**/*.js', 'public/**/*.mjs', 'user/**/*.js', 'admin/**/*.js'],
+    languageOptions: {
+      ecmaVersion: 2022,
+      sourceType: 'module',
+      globals: { ...globals.browser }
     }
   }
 ];

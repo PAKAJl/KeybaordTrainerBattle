@@ -760,3 +760,22 @@
 }
 .screen-flash.show { animation: screenFlash 0.7s ease forwards; }
 @keyframes screenFlash { 0%{opacity:0;} 15%{opacity:1;} 100%{opacity:0;} }
+
+
+/* ---- Phase D/C additions: pause overlay text, progress summary, layout hint ---- */
+.progress-summary {
+  margin: -6px 0 16px;
+  font-size: 14px;
+}
+
+.layout-hint {
+  margin-bottom: 12px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(253, 203, 110, 0.55);
+  background: rgba(253, 203, 110, 0.12);
+  color: var(--warn);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+}

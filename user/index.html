@@ -38,6 +38,8 @@
         <button id="logout-btn" class="btn secondary">Выйти</button>
       </header>
 
+      <p id="progress-summary" class="progress-summary muted hidden"></p>
+
       <div id="round-bar" class="round-bar boss-bar hidden">
         <div class="boss-bar-left">
           <img id="round-boss-img" class="boss-bar-img" alt="" />
@@ -87,6 +89,8 @@
         <div class="round-stat"><b id="trainer-round-share">0%</b><span>мой вклад</span></div>
       </div>
 
+      <div id="layout-hint" class="layout-hint hidden" role="status" aria-live="polite"></div>
+
       <div class="card trainer-card">
         <div class="battle-arena">
           <div class="boss-visual">
@@ -104,7 +108,7 @@
             </div>
             <div class="progress-track"><div id="progress-fill" class="progress-fill"></div></div>
             <p class="hint muted">Печатайте текст. Текущий символ — по центру. Enter — новая строка. Ошибки подсвечиваются красным.</p>
-            <div id="focus-hint" class="focus-hint hidden">⏸ Нажмите сюда, чтобы продолжить</div>
+            <div id="focus-hint" class="focus-hint hidden">⏸ Пауза — нажмите, чтобы продолжить</div>
             <div class="inventory-wrap">
               <div class="inventory-title muted">Предметы <span id="inventory-count" class="inventory-count">0</span></div>
               <div id="inventory-bar" class="inventory-bar"></div>
@@ -144,7 +148,6 @@
   <div id="ach-toasts" class="ach-toasts" aria-live="polite"></div>
 
   <script src="/vendor/socket.io.min.js"></script>
-  <script src="/public/common.js"></script>
-  <script src="user.js"></script>
+  <script type="module" src="user.js"></script>
 </body>
 </html>
